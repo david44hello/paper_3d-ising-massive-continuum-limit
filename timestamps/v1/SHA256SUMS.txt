@@ -1,0 +1,2 @@
+6759ab9fa5b3c30f03a9bb4de170a8f4a5fb1f87e31be6c2b100cbbc9a4d99a7  SHA256SUMS
+aaba955fc4ee96953efdcfb60e4873fcb8bbc1a423efc88c7ddcb8f28459fbf8  3d_ising_massive_continuum_limit_v1.pdf
