@@ -1,0 +1,18 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "IsingMag.massive_limit",
+    "IsingMag.nonlinear_response",
+    "IsingMag.simple_first_energy",
+    "IsingMag.length_scales",
+    "IsingMag.local_temperature"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
