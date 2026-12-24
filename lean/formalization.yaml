@@ -1,0 +1,187 @@
+version: v0.4
+project:
+  name: >-
+    Massive scaling limit, mass gap and nonlinear response of the three-dimensional Ising model
+    above the Curie point
+  description: >-
+    Five compared theorems on the nearest-neighbour Ising model on Z^3, at its critical coupling beta_c and as
+    the coupling beta tends to beta_c from below. They are given printed results of three other papers on this model,
+    written out as hypotheses. Notation: chi is the susceptibility, xi the second moment correlation
+    length, xi_exp the exponential correlation length along an axis, Delta the critical spin dimension,
+    1/2 < Delta < 3/4. (1) Theorem 1.1, at zero field: the laws of the spin field, rescaled by xi and divided by
+    sqrt(chi xi^3), converge for the strong dual topology of tempered distributions, with all joint moments, to one
+    law, and no other law is a limit. The limit is Euclidean invariant, reflection positive and not Gaussian,
+    its covariance has integral one and second moment six, and its time evolution has a simple vacuum and the mass
+    gap m = lim xi/xi_exp > 0. At short distances it converges in law, after scaling with Delta, to a
+    positive multiple of the critical field. (2) Theorem 1.2, for every limit law as in Theorem 1.1: in the
+    same units the magnetization as a function of the constant field u >= 0 converges locally uniformly to a
+    nondecreasing 1-Lipschitz function that vanishes at 0, and the pressure differences to its integral. For every
+    j >= 1 the rescaled zero-field derivative of order 2j of the pressure converges to the integral of the
+    connected 2j-point function of the limit law, and for j = 2 this integral is strictly negative.
+    (3) Theorem 2.1, at the critical coupling: the radial Hilbert space of the critical field exists, and in it the
+    least positive energy of the vectors that are even under spin reversal is simple. Its eigenvector is
+    invariant under rotations and reflections, primary, and has a nonzero coupling to a pair of spins.
+    (4) Theorem 7.1: let N be the first scale at which the pair function at beta differs from the critical one by
+    a small fixed fraction of its average. For beta < beta_c close to beta_c, chi lies between constant multiples of the
+    sum of the critical pair function over the cube of radius N, and xi and xi_exp lie between constant
+    multiples of N. (5) Proposition 5.2, at the critical coupling: the coupling is lowered by t >= 0 on the bonds in a
+    ball of radius K r. For K > 0 and bounded tests on the ball of radius K that are continuous off a closed null set, the
+    derivatives from the right of every order k >= 1 at t = 0 of the moments of the spin field on the scale r, divided
+    by the k-th power of one unit W(r), converge as r tends to infinity. The limit is (-3)^k times the integral of the
+    tests against the connected correlation of the spins, as one factor, and k copies of the scalar field of the
+    eigenvector in (3), with the scalars in the ball of radius K.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, math.PR, cond-mat.stat-mech, hep-th]
+  msc2020: [82B20, 81T08, 82B27, 60K35]
+sources:
+- title: 3D Ising Field Theory Proven Unique with a Mass Gap Above the Curie Point
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25438017
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25438017
+  relationship: formalizes
+  note: >-
+    Preprint, December 2026. The DOI is the concept DOI for all versions. The numbers of lemmas
+    and propositions in this entry are those of version 2. The compared theorems are Theorems 1.1, 1.2, 2.1
+    and 7.1, all theorems of the paper, and Proposition 5.2, the last sentence of its abstract.
+- title: Construction of the three-dimensional Ising conformal field theory
+  authors: [T. C. Huang]
+  id: https://hexagonmath.org/2612.02399v2
+  type: paper
+  location: https://hexagonmath.org/2612.02399v2
+  relationship: other
+  note: >-
+    Preprint, December 2026 (T. C. Huang is named as contributor). Source of nine hypotheses on the critical
+    model: ZeroFieldLimit is Theorem 1.1, CriticalCorrelations is Theorem 1.1 with (35.1), PlusBoundaryBound is the
+    upper bound (14.18) of Theorem 14.8, PairAverageBound is (3.9), AverageRatioBound is (1.4) from (5.13),
+    WeakOdds is Corollary 14.10, DiscreteEnergies is Theorem 35.5, FirstStates is Lemma 35.3, and
+    ConformalGenerators is (35.11) with (35.12).
+- title: Thermal critical exponents and hyperscaling proved for 3D Ising magnets
+  authors: [Dave Goel]
+  id: https://hexagonmath.org/2612.03280v1
+  type: paper
+  location: https://hexagonmath.org/2612.03280v1
+  relationship: other
+  note: >-
+    Preprint, December 2026, an earlier paper of the same author. Source of seven hypotheses: BondLower is a part of
+    Theorem 1.1, ThermalOscillation is (2.2) of Lemma 2.3, FiniteReadings is (2.8) of Lemma 2.6,
+    ScalarAtFirstEnergy is Proposition 3.1, SimpleTransport is Lemma 3.2 for a simple energy, StableTail is (6.2) of
+    Proposition 6.1, and PlusPinBound is the displayed estimate (6.4) with its proof in Section 6.1.
+- title: A new proof of the sharpness of the phase transition for Bernoulli percolation and the Ising model
+  authors: [Hugo Duminil-Copin, Vincent Tassion]
+  id: arXiv:1502.03050v2
+  type: paper
+  location: https://arxiv.org/abs/1502.03050v2
+  relationship: other
+  note: >-
+    Source of the hypothesis FiniteSusceptibility: Theorem 2.1 (2), the susceptibility is finite below the critical
+    coupling.
+- title: A New Correlation Inequality for Ising Models with External Fields
+  authors: [Jian Ding, Jian Song, Rongfeng Sun]
+  id: arXiv:2107.09243v3
+  type: paper
+  location: https://arxiv.org/abs/2107.09243v3
+  relationship: other
+  note: >-
+    The library proves Theorem 1.1 of this paper for finite fields, by the induction of the authors on
+    the number of vertices (dingSongSunComparison). It is not a hypothesis.
+- title: Geometric analysis of phi^4 fields and Ising models. Parts I and II
+  authors: [Michael Aizenman]
+  id: 10.1007/BF01205659
+  type: paper
+  location: https://doi.org/10.1007/BF01205659
+  relationship: background
+  note: >-
+    Communications in Mathematical Physics 86 (1982), 1-48. The library proves a tree bound of this kind with
+    blocks of sites (block_tree_bound). It is not a hypothesis.
+related_formalizations:
+- id: https://github.com/david44hello/paper_3d-ising-magnetic-mass-gap/tree/v3.01/lean
+  relationship: builds-on
+  note: >-
+    Lean library for the critical model in a magnetic field, by the same author. The present library reuses its
+    definitions of the model, the states and the random field, and its proofs of correlation inequalities, reflection
+    positivity and the reconstruction of the Hilbert space. The comparison adds the approach to the critical
+    coupling from below, the radial space and the first even energy.
+status:
+  scope: >-
+    The compared theorems are the four theorems of the paper and its Proposition 5.2. All their clauses are there,
+    with two differences in Proposition 5.2: the vector v is normalized by E[V^2] = 1 for its variable V, in print it
+    is a unit vector, and the scalar correlation is fixed up to null sets, the paper has it at all distinct points. So
+    the whole abstract of version 2 is covered. The other propositions and lemmas are steps of the proof, and the
+    library proves its own versions of the steps that it uses. Lemma 7.2 and Propositions 7.3 and 7.4 are not used and
+    not formalized. The seventeen cited results are hypotheses of the theorems and are not proved here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    (1) The gap is stated through the Hilbert space of reflection positivity and a semigroup T(u) of
+    symmetric contractions: the invariant vectors are the multiples of the vacuum, and on the orthogonal
+    complement of the vacuum the norm of T(u) is exactly exp(-m u). The generator is not constructed as an
+    unbounded operator. (2) The laws of Theorem 1.1 live on tempered distributions with the strong dual topology. The
+    critical field and the clauses on symmetry and on the gap use the same distributions with the topology of
+    pointwise convergence, which has the same Borel sets. (3) The radial space is real and is described by its
+    pairings with products of smeared spins in the unit ball, and so are energies, parity, rotations and the word
+    primary. (4) Lean says a little more than the print: no other law is a limit, and Theorem 1.2 holds for every law
+    with the properties of Theorem 1.1. (5) In Proposition 5.2 the scalar field is given by the variable of the
+    eigenvector on a sphere, a bounded function of the critical field, normalized by
+    E[V^2] = 1 where the paper says unit vector, and the correlation is fixed up to null sets. The paper has it at all
+    distinct points. (6) The proof of Theorem 7.1 takes another route than the paper: a tree bound
+    with blocks and a compactness argument with Theorem 2.1 replace the estimates for random currents. Several other
+    steps are arranged differently. WHAT_TO_READ.md has the details.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: IsingMag
+  statements:
+  - source: >-
+      Theorem 1.1, given PrintedResults. As beta tends to beta_c from below: convergence in law for the strong
+      topology and of all joint Schwartz moments, uniqueness of the limit law, Euclidean invariance, reflection
+      positivity, not Gaussian, covariance with integral one and second moment six, a simple vacuum, the gap
+      m = lim xi/xi_exp > 0, and convergence to a positive multiple of the critical field at short distances.
+    lean: IsingMag.massive_limit
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 1.2, given PrintedResults, for every limit law as in Theorem 1.1. The equation of state for u >= 0,
+      the pressure differences, the limits of the zero-field derivatives of every even order 2j, j >= 1, and the
+      strict sign at fourth order.
+    lean: IsingMag.nonlinear_response
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 2.1, given CriticalInputs, CriticalCorrelations, DiscreteEnergies, FirstStates, ConformalGenerators
+      and ScalarAtFirstEnergy. The radial space exists, and in every such space the first positive even energy is
+      simple, with an eigenvector that is invariant under rotations and reflections, primary and coupled to a pair of
+      spins.
+    lean: IsingMag.simple_first_energy
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 7.1, given PrintedResults, for every small tolerance and all beta below and close to beta_c. The first
+      loss N exists, the sums and the limit that define chi, xi and xi_exp exist, and the two-sided bounds for chi in
+      units of U_N and for both lengths in units of N.
+    lean: IsingMag.length_scales
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Proposition 5.2, given PrintedResults, at the critical coupling, on every complete radial space and with its first
+      positive even energy. One vector v and its variable V with E[V^2] = 1, one unit W(r), all numbers of spins, all orders k >= 1,
+      bounded tests that vanish off a ball of positive radius and are continuous off a closed null set, and the bonds with both ends in
+      this ball: the correlation of spins and scalars exists and is integrable against the tests, with the scalars in
+      the ball, the sums of cumulants divided by W(r)^k converge, the limit does not change under a common rotation or
+      reflection of the tests, and for large r the sums are, up to the sign (-1)^k, the derivatives from the right at t
+      = 0 of the moments at the coupling beta_c - t in the ball.
+    lean: IsingMag.local_temperature
+    module: RegistryChallenge
+    status: proved

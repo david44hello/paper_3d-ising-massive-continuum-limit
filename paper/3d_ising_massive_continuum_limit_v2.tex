@@ -8,6 +8,9 @@
 \raggedbottom
 \allowdisplaybreaks[2]
 \numberwithin{equation}{section}
+\usepackage{xcolor,eso-pic,enumitem}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
 
 \hypersetup{
@@ -35,7 +38,11 @@
 \newcommand{\cO}{\mathcal{O}}
 \newcommand{\HS}{\mathrm{HS}}
 \newcommand{\supp}{\operatorname{supp}}
+\makeatletter
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}{6pt plus 2pt minus 1pt}{-0.6em}{\normalfont\itshape}}
+\makeatother
 \newcommand{\clip}{\operatorname{clip}}
+\newcommand{\trip}[1]{\lvert\!\lvert\!\lvert #1\rvert\!\rvert\!\rvert}
 
 \title[3D Ising Field Theory Above the Curie Point]{3D Ising Field Theory Proven Unique with a Mass Gap Above the Curie Point}
 \author{Dave Goel}
@@ -48,16 +55,20 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25438018}{First version: December 20, 2026}.\footnotemark[1]\quad This version: December 20, 2026.
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25438018}{December 20, 2026}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/TCMOX.STEPC}{mathpreprints.org/TCMOX.STEPC}
 \end{center}
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-We construct the unique massive continuum field theory obtained by approaching the Curie point of the nearest-neighbor ferromagnetic Ising model on the three-dimensional cubic lattice from the disordered phase at zero magnetic field. Measured in units of the second-moment correlation length and magnetic susceptibility, the magnetization field converges along the full approach to criticality to a Euclidean invariant, reflection-positive, non-Gaussian field with a strictly positive finite mass gap. We identify its short-distance scaling limit with the critical three-dimensional Ising conformal field theory and prove that the ratio of the second-moment and exponential correlation lengths converges to this mass gap. We also construct the scaling equation of state for an added nonnegative scaled magnetic field and prove convergence of all dimensionless zero-field nonlinear susceptibilities, including a finite strictly positive renormalized four-point coupling. A key ingredient of independent interest in the critical theory is a proof that the first positive spin-even scaling dimension is simple, identifying the unique thermal perturbation without numerical assumptions on the critical spectrum.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+We construct the unique massive continuum field theory obtained by approaching the Curie point of the nearest-neighbor ferromagnetic Ising model on the three-dimensional cubic lattice from the disordered phase at zero magnetic field. Measured in units of the second-moment correlation length and magnetic susceptibility, the magnetization field converges along the full approach to criticality to a Euclidean invariant, reflection-positive, non-Gaussian field with a strictly positive finite mass gap. We identify its short-distance scaling limit with the critical three-dimensional Ising conformal field theory and prove that the ratio of the second-moment and exponential correlation lengths converges to this mass gap. We also construct the scaling equation of state for an added nonnegative scaled magnetic field and prove convergence of all dimensionless zero-field nonlinear susceptibilities, including a finite strictly positive renormalized four-point coupling. A key ingredient of independent interest in the critical theory is a proof, without numerical assumptions on the critical spectrum, that the first positive spin-even scaling dimension is simple. We deduce that a local change of the temperature at criticality acts, to every order, through the one corresponding scalar field.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times UTC): 2026-12-20, 04:18 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25438018}{doi:10.5281/zenodo.25438018} (latest version at \href{https://doi.org/10.5281/zenodo.25438017}{doi:10.5281/zenodo.25438017});\\ GitHub (tag \texttt{v1}): \url{https://github.com/david44hello/paper_3d-ising-massive-continuum-limit/tree/v1}}
-\footnotetext[2]{Lean formalization forthcoming.}
-\footnotetext[3]{Polished version of paper forthcoming.}
+\footnotetext[1]{Public chronology (UTC; \href{https://mathpreprints.org/TCMOX.STEPC}{mathpreprints.org/TCMOX.STEPC} and \href{https://github.com/david44hello/paper_3d-ising-massive-continuum-limit/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\raggedright
+\item \textbf{2026-12-20, 04:18 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25438018}{doi:10.5281/zenodo.25438018} (latest \href{https://doi.org/10.5281/zenodo.25438017}{25438017}) \textperiodcentered{} \href{https://github.com/david44hello/paper_3d-ising-massive-continuum-limit/tree/v1}{GitHub v1}
+\item \textbf{2026-12-24, 05:06 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25582076}{doi:10.5281/zenodo.25582076} \textperiodcentered{} \href{https://github.com/david44hello/paper_3d-ising-massive-continuum-limit/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean~4 source: \url{https://github.com/david44hello/paper_3d-ising-massive-continuum-limit/tree/main/lean}}
 
 \section{The thermal scaling problem}
 
@@ -70,9 +81,10 @@ correlation length converges to the mass gap of this law.
 function of an additional applied field. All the zero-field
 nonlinear responses have limits in the same units.
 \item We prove that the lowest positive even energy in the critical
-radial theory is simple. This gives a distinguished direction for a
-temperature change and is also a statement about the critical theory
-alone.
+radial theory is simple. This is a statement about the critical theory
+alone. It gives a distinguished direction for a temperature change.
+Proposition~\ref{prop:derivatives} shows that such a change acts through
+the scalar field of this energy.
 \end{itemize}
 
 On $\mathbb Z^3$ let $\sigma_i\in\{-1,1\}$ have ferromagnetic
@@ -150,7 +162,7 @@ exponent. The issue here is to control both phenomena.
 
 Our starting point is the infinite-volume nearest-neighbor ferromagnetic Ising model on the simple cubic lattice $\mathbb{Z}^3$, approaching the critical temperature strictly from the disordered side ($0<\beta<\beta_c$) at zero field. We neither compute numerical values of critical exponents or amplitude ratios nor claim results for other representatives of the Ising universality class or for the ordered phase. For the ordered-phase spontaneous magnetization exponent and two-sided Widom--Kadanoff exponent equalities across the phase transition, see \cite{ordered,widom}; for the critical-temperature shift under a weak random magnetic field, see \cite{rfim}.
 
-We use the radial theory and the analytic observation experiment of
+We use the radial theory and the conditional odds estimates of
 \cite{huang}. We work with its second version throughout. We also use the second
 version of \cite{magnetic} and the first version of \cite{thermal}. The
 arguments below explain where the change of parameters requires
@@ -178,19 +190,37 @@ bounds of Lemma 35.2 in version 1 appear in Lemma 35.3 of
 version 2.
 The radial spectrum and strong convergence across a gap are
 Theorems 35.4 and 16.4 in version 1 and Theorems 35.5 and 16.5
-in version 2. In Sections~\ref{sec:chart}--\ref{sec:orbit} the
-observation map, estimates and equation numbers used directly are
-all from the revised construction.
+in version 2.
+
+\paragraph{Changes from version 1 of this paper.}
+Version 1 compared the possible limiting laws through the analytic
+observation map of \cite[Sections 37--39]{huang}. Here a shorter
+argument in Sections~\ref{sec:cumulants}--\ref{sec:continuation}
+replaces that part of the proof. It bounds the derivatives of all moments
+under a change of temperature in a ball, continues from criticality and
+then removes the ball. It does not use the observation map. The statements
+of Theorems~\ref{thm:main}, \ref{thm:responses} and~\ref{thm:simple-E} are
+unchanged. Theorem~\ref{thm:order-one} now says explicitly that $t$ is
+small.
 
 \paragraph{Outline.} We first prove simplicity by inserting functions
 of the local overlap of two independent copies. Next we express the
 first departure from critical correlations in units of the prediction
-of one bond. The derivative of the observation transformation has
-a single fastest even mode. We show that all the limiting laws lie
-on one trajectory modulo dilation. Finally a susceptibility estimate
-controls the tail on the very scale at which we made the comparison.
-The two physical normalizations then remove the remaining dilation
-and field factors.
+of one bond. In these units Section~\ref{sec:cumulants} bounds the sum,
+over all positions of $k$ bonds, of their joint cumulants with a product
+of spins. The bound grows like $k!$, and nearly equal positions
+contribute little. Section~\ref{sec:derivative} identifies the
+derivatives in the temperature at criticality with integrals of
+correlations with the scalar field of the simple energy. Both sections
+change the temperature only in a large ball, and the bounds hold uniformly
+on an interval of temperatures. In Section~\ref{sec:continuation} the
+derivatives at criticality therefore determine the limits of all moments
+for this localized change, by analytic continuation. We then remove the
+ball and obtain a single limiting law in the thermal units. A
+susceptibility estimate in Section~\ref{sec:bridge} controls the tail on
+the same scale. The two physical normalizations then give the law of
+Theorem~\ref{thm:main}, and Section~\ref{sec:responses} treats the nonlinear
+response.
 
 \section{Simplicity of the first positive even energy}
 \label{sec:simple-E}
@@ -264,7 +294,7 @@ and identically for $\sigma_Y - \tau_Y$, with every coefficient strictly positiv
 \label{subsec:continuum-overlap}
 
 Let $\sigma, \tau$ now denote two independent copies of the infinite-volume critical Ising measure on $\Z^3$ (the free exhaustion limit \cite[Theorem~1.1]{huang}), and let $\Phi_1, \Phi_2$ denote two independent copies of the continuum critical field $\Phi$ normalized as in \eqref{eq:spin-two-point}. In Section~2 only, multiply the critical Gaussian-test
-normalization of Section~\ref{sec:chart} by $c_\sigma^{-1/2}$,
+normalization of Section~\ref{sec:cumulants} by $c_\sigma^{-1/2}$,
 where $c_\sigma$ is the two-point coefficient of the critical
 field in those units. For lattice scale $r \ge 1$, denote this
 spin normalization by $b_r$ so that the rescaled fields $X_{r,1}(g) := r^{-3} b_r \sum_{z\in\Z^3} g(z/r)\sigma_z$ and $X_{r,2}(g) := r^{-3} b_r \sum_{z\in\Z^3} g(z/r)\tau_z$ converge in law (with all joint Schwartz moments) to $(\Phi_1, \Phi_2)$ \cite[Theorem~1.1]{huang}. By \cite[(1.4), (3.9), (5.13)]{huang} (see also \cite[(1.3)--(1.4)]{thermal}), there exist $1 < p_- < p_+ < 3/2$ and a constant $C > 0$ such that the critical two-point function $G_c(z) = \E[\sigma_0\sigma_z]$ satisfies
@@ -634,7 +664,11 @@ plus magnetizations with criticality.
 
 Let $D_J(e,r)$ denote the second norm of the prediction of the centred
 bond on the exterior of the ball of Euclidean radius $r$ about its
-first endpoint. Write $d_r$ for the critical value. Change bounded
+first endpoint. Here and below the exterior of the ball of radius $r$
+about $z$ is the set $|x-z|_2>r$, with strict inequality. This agrees
+with the open annuli of \cite[Section 3.2]{thermal}, and it matters
+when $r$ is the distance of a lattice site from $z$.
+Write $d_r$ for the critical value. Change bounded
 radii to a fixed radius at least four whenever necessary.
 The following comparison is useful because it retains all
 scale-dependent factors in the temperature normalization.
@@ -744,9 +778,10 @@ then depend on $c_*$. The same argument for an initial interval ending
 near the edge of the stable range uses a fixed number of extra shells,
 allowed in $C$.
 
-By the spatial Markov property a prediction on a separating shell
-has the same norm as the prediction on the exterior starting at its
-inner radius. Monotonicity of these norms fills the intervening radii.
+The shells are open annuli. By the spatial Markov property a prediction
+on a separating shell is therefore equal to the prediction on the
+exterior of the ball of its inner radius.
+Monotonicity of these norms fills the intervening radii.
 This proves the first assertion. For the second, stop at radii $r_j$
 with $6\le r/r_j<6L$. Predict the two bonds on their respective
 shells. The outer polynomials have covariance bounded below uniformly
@@ -852,8 +887,9 @@ small. This proves the lemma.
 \end{proof}
 
 \begin{proposition}\label{prop:scale}
-Fix a sufficiently small $\delta>0$ and let $N$ be the first integer
-where stability at this tolerance fails. Then
+Fix a sufficiently small $\delta>0$ and let $N=N(t)$ be the first integer
+where stability at this tolerance fails. There is $t_0=t_0(\delta)>0$ such
+that for all $0<t<t_0$
 \begin{equation}\label{eq:scale}
                    tN^3 d_N\asymp_\delta 1 .
 \end{equation}
@@ -921,2088 +957,1054 @@ proved at its own first loss and the upper bound at $N$ imply that
 its first loss is at least a fixed positive fraction of $N$.
 \end{proof}
 
-\section{Observation coordinates off criticality}\label{sec:chart}
+\section{Sums of bond cumulants}\label{sec:cumulants}
 
-Let $t=\beta_c-\beta>0$ and use the integer scale $r$. Put
-$X_{t,r}(x)=b_r\sigma_{\lfloor rx\rfloor}$, with $b_r$ chosen
-at \emph{criticality} so the integral against $e^{-|x|_2^2}$
-has second norm one there. Thus $b_r\asymp A_r^{-1/2}$ is regularly
-varying of index $\Delta$. Use $P_*$ for the critical continuum law
-in this normalization. Write $N=N(t)$ for the first loss at the fixed
-tolerance of Proposition~\ref{prop:scale}.
+\subsection{Fields, units and a localized change of temperature}
+For $r\ge1$ let $b_r$ be the critical normalization for which
+$b_r r^{-3}\sum_x e^{-|x/r|_2^2}\sigma_x$ has second moment one at
+$\beta_c$. Thus $b_r\asymp A_r^{-1/2}$ is regularly varying of index
+$\Delta$. For a measurable function $f$ of sufficient decay put
+\begin{equation}\label{eq:Xr}
+   X_r(f)=b_r r^{-3}\sum_{x\in\mathbb Z^3}f(x/r)\sigma_x .
+\end{equation}
+The normalization $b_r$ is the same for all couplings. Write $P_*$ for
+the critical continuum law in these units, so that
+$P_*=\mathcal L(\Phi/\|\Phi(e^{-|\cdot|_2^2})\|_2)$. In
+Sections~\ref{sec:cumulants}--\ref{sec:continuation} the letter $\Phi$
+denotes the field with law $P_*$.
 
-\begin{lemma}\label{lem:rot}
-The fields $X_{t,r}$ are relatively compact as $r\to\infty$.
-All their limiting laws are translation and rotation invariant and
-reflection positive. On a convergent subsequence all point moments
-converge locally uniformly on separated configurations, and there
-are no diagonal terms. If $r=o(N)$ the limit is $P_*$.
+\begin{lemma}[Moment bounds]\label{lem:moments}
+Consider a zero-field law with all couplings in $[0,\beta_c]$ and let
+$p(f)=\sup_x(1+|x|_2)^6|f(x)|$. For $r\ge1$ and $k\ge1$
+\[
+  \mathbb E\,X_r(f)^{2k}\le (2k-1)!!\,(Cp(f))^{2k}.
+\]
+If $|f|\le1$ vanishes outside a set $\Lambda$ in the ball of radius $L$,
+then $\mathbb E\,X_r(f)^2\le C_L\,r^{-3}\#\{x\in\mathbb Z^3:x/r\in\Lambda\}$.
 \end{lemma}
-
 \begin{proof}
-We give the limiting version of the rotation argument of
-\cite[Chapters 3 and 6]{huang}. It avoids a rate for restoration of
-rotations on the mesh. Only the normalizing factor $b_r$ is taken
-at criticality. In particular
-$P_*=\mathcal L(\Phi/\|\Phi(e^{-|\cdot|_2^2})\|_2)$.
-
-\paragraph{Compactness and transfer.}
-By Griffiths and Wick domination all free finite subgraphs have
-even moments bounded by the Wick sum with full critical pairs.
-Thus the estimates in \cite[Lemma 3.4]{huang} apply. In fact for
-$p(f)=\sup(1+|x|)^6|f(x)|$ tiling by unit cubes gives
-$\|X_{t,r}(f)\|_{2k}^{2k}\le(2k-1)!!(Cp(f))^{2k}$.
-This gives tightness by the weighted Hermite coefficient bound
-there, and determinacy. The cell integrals and rounded point
-weights on smooth tests differ by $O_f(r^{-1})$ in every fixed
-moment norm by this same bound. In a bounded set the mass with
-two labels within $a$ is $O((a+r^{-1})^{3-p_+})$ if paired,
-by summing the upper pair power, and $O((a+r^{-1})^3)$ otherwise
-by the bounded one-coordinate marginals of each pair.
-Consequently there are no contacts. Lattice shifts and reflections
-give stationarity and cubic symmetry in the limit.
-
-Take either an axial transfer, or two successive diagonal slices
-normal to $e_i\pm e_j$. On a free cylinder the normalized transfer
-$T$ is positive semidefinite. In the first case this follows from
-positivity of the two by two single-spin bond matrix and diagonal
-congruence, and in the second the two transfers are $J$ and
-$J^{\mathsf t}$ up to normalization. Write $\delta$ for the time
-step $1/r$ or $\sqrt{2}/r$, $\Omega$ for the unit Perron vector and
-$V_i$ for transverse spin multiplications. Continue the ordered
-moment by
-\[
- b_r^m\langle\Omega,V_1 T^{u_1/\delta} V_2 \cdots
-                         T^{u_{m-1}/\delta} V_m\Omega\rangle ,
-                  \qquad \Re u_j>0.
-\]
-At fixed mesh the width limit exists by uniform polynomial
-approximation of the powers on $[0,1]$ and uniqueness for the
-real grid moments. Gram inequalities for lists split in a gap
-survive, with the times on the reflected list conjugated.
-
-For clarity, the uniform joint bound is
-$(C a^{-3/4})^m$ when $0<a\le1$ and $\Re u_i\ge a$.
-For $a<4\delta$ use $b_r\le Cr^{3/4}$. Otherwise let
-$k=\lfloor a/(2\delta)\rfloor$, $W=T^kVT^k$. The argument
-of \cite[(6.4)--(6.6)]{huang} gives
-\[
- \|W\|^2\le \sum_{j\ge1}\langle\Omega,VT^{2kj}V\Omega\rangle.
-\]
-Indeed expand an end vector divided by $\Omega$ in the finitely
-many slice monomials. In its moment of $W^{2h}$, pairing the end
-labels costs at most a polynomial in $h$ at fixed width. Successively
-pairing the earliest remaining interior label costs at most the
-displayed sum each time, with $h-O(1)$ to $h$ pairs. Take the
-$h$-th root on a top absolute eigenvector. After multiplication by
-$b_r^2$ the sum is bounded by
-$C\sum_{j\ge1}((ja)^{-3/2}+(ja)^{-1-\epsilon})$ by Griffiths
-and \cite[(6.3)]{huang} for the critical pairs. Split off
-$a/2$ on each side of each spin, inserting powers on $\Omega$
-at the ends. All remaining factors are contractions.
-
-We also need the separated-list interpolation when some projections
-coincide. The single moving-gap bound of \cite[Lemma 3.5]{huang}
-holds here. Split a fixed fraction of the minimum separation and
-gap off each end of the varying gap. The reflected end norms
-are bounded by the separated critical Wick sum and the middle
-is a contraction. For odd diagonal gaps the same split removes
-even numbers of slices, with the middle power defined on the
-symmetric off-diagonal matrix with blocks $J,J^{\mathsf t}$ by
-$(\operatorname{sgn} x)^p|x|^{2u/\delta}$ for parity $p$ after
-normalization. These line bounds, stationarity and bounded separated
-grid values are all the data of the polynomial construction in
-\cite[Lemmas 3.6--3.8]{huang}. In particular its shifts of tied
-projections use exactly these diagonal cuts. Hence on a field
-subsequence the rounded point moments converge locally uniformly
-on distinct lists to analytic densities $F_m$, by normal families
-and uniqueness of the moment measures.
-
-\paragraph{Continuity of the time continuation.}
-Here are the details of the limiting construction. Fix a frame,
-let $p=(p_i)_{i=1}^m$ denote real transverse positions in the
-two-dimensional space perpendicular to its time axis, and let
-$\mathcal T=\{u\in\C^{m-1}:\min_j\Re u_j>0\}$. Round the
-transversals to \emph{any} sequence $p^{(r)}$ of transfer-grid
-positions tending to $p$ along the chosen field subsequence.
-In diagonal frames take the even subgrid. Denote the associated
-width-limit interpolation by $H^{(r)}(u;p^{(r)})$. On every compact
-subset of $\mathcal T$, the joint transfer bound just proved is
-uniform over all transversals. On slightly smaller compact sets
-Cauchy's estimates also bound the first derivatives in every
-$u_j$, independently of $r,p^{(r)}$.
-
-By Montel's theorem extract any locally uniform sublimit.
-On a compact set of positive real gaps, replace $u$ by
-$u^{(r)}$ rounded to positive transfer steps. By the derivative
-bound the difference tends uniformly to zero. At the rounded
-gaps the grid correlation is known. Its ordered real configuration
-converges to
-\[
-        X_i=\left(\sum_{j<i}u_j,p_i\right)
-\]
-in frame coordinates. It stays separated even if transverse
-positions coincide. Thus the sublimit on positive real gaps is
-$F_m(X)$, independently of the transversal approximations. The
-one-variable identity theorem applied in succession to the gaps
-gives uniqueness on $\mathcal T$. This proves convergence to
-$H_m(u;p)$ on the whole field subsequence, locally uniformly
-in $u$. The same transfer bound passes to it.
-If $p^{(j)}\to p$ in real space, apply Montel now to
-$H_m(\cdot;p^{(j)})$. Its values on real gaps converge to
-$F_m(X)$ by continuity there. The same uniqueness argument gives
-locally uniform convergence, proving joint continuity. A common
-transverse translation leaves $H_m$ unchanged, first at real gaps
-and then by uniqueness.
-
-\paragraph{The split kernel.}
-A half list $\mathcal A$ specifies its first time displacement
-$u_0$ from a cut, then the successive gaps $u_1,\ldots,u_{k-1}$,
-all with positive real parts, and the $k$ transverse positions.
-For two half lists define $K(\mathcal A,\mathcal B)$ by $H_{k+l}$
-on the reversed first list with conjugate time steps followed by
-the second. The middle gap is $\bar u_0+v_0$ if the first steps
-are $u_0,v_0$. This is a positive semidefinite kernel. Indeed on
-any finite collection round each half list once, using the same
-rounding in every pairing. In a finite cylinder its matrix is the
-Gram matrix of the columns
-\[
- b_r^k T^{u_0/\delta} V_1 T^{u_1/\delta}
-                      \cdots T^{u_{k-1}/\delta}V_k\Omega.
-\]
-The equality uses the spectral adjoint and product rules on
-positive real parts, including the zero eigenspace. First remove
-the width at fixed $r$, then let $r$ increase. Every entry
-converges by the construction above, so the nonnegative quadratic
-forms converge. In the Hilbert space obtained by quotienting the
-formal span by its null vectors and completing, the vector of
-a half list depends continuously on its data since its squared
-distance from another is the sum of their diagonal entries minus
-twice the real part of the cross entry.
-
-\paragraph{Eliminating angular frequencies in the limit.}
-In a coordinate plane put an auxiliary point in every successive
-gap of a list of $m$ spins. Fix third coordinates of the spins.
-Use $2(m-1)$ independent planar steps of lengths $r_j e^{l_j}$
-and angles $\theta+\phi_j$, where
-$d\le|\phi_j|\le2d$, $d=\pi/128$ and $r_j$ range in a fixed compact
-interval of positive lengths with nonempty interior. Integrate $F_m$ against the product
-of the densities $g_L(l)=\sqrt{L/\pi}\exp(-Ll^2)$, $L>0$, to get
-$A_m(\theta)$. All the planar steps have positive projection on
-the central direction, so real lists stay separated for bounded
-$l$. We show this average is constant.
-
-Choose a time frame at angle $\gamma\in(\pi/4)\Z$ such that
-on a neighborhood of the real angle every cosine of
-$\theta+\phi_j-\gamma$ is positive and all cosines and absolute
-sines are bounded below. One can keep the central direction at
-least $\pi/8$ from the axes before allowing the offsets.
-Near zero one may also take $\gamma=0$. Put
-$\zeta_j=z+\phi_j-\gamma$ and
-$\varepsilon_j=\operatorname{sgn}\sin(\Re\zeta_j)$. Change variables
-to log absolute transverse increments $v_j$. The continuation
-on this vertical strip integrates $H_m$ with time steps, transverse
-steps and weights respectively
-\[
- \varepsilon_j e^{v_j}\cot\zeta_j,\qquad
- \varepsilon_j e^{v_j},\qquad
- g_L\big(v_j-\log(r_j\varepsilon_j\sin\zeta_j)\big)\,dv_j ,
-\]
-adding two time steps per gap. The logarithm is on the right
-half-plane. With $w_j=v_j-\log(r_j|\sin\zeta_j|)$, real time parts
-are at least $c\exp(w_j-|\Im z|)$ by the formula for $\Re\cot$.
-Absolute weights are bounded by $C_L e^{-Lw_j^2}$. This gives
-normal domination and a bound $C_{m,L}\exp(3m|\Im z|/4)$.
-Real overlaps agree exactly, and cubic symmetry gives an entire
-function of period $\pi/2$. By contour shift it is a finite Fourier
-sum with frequencies in $4\Z$ of magnitude at most $3m/4$.
-
-For $h\in\R$ let $M_m(h)$ be the larger of one and the supremum
-of $|A_m(ih)|$ over all the above lists, including arbitrary
-third coordinates and using the same length interval at each
-order. The bounds are independent of the third coordinates.
-Splitting at the auxiliary
-vertex after spin $k$ gives
-\[
- |A_m(ih)|^2=|\langle L_k,R_{m-k}\rangle|^2
-       \le \|L_k\|^2\|R_{m-k}\|^2
-       \le M_{2k}(h)M_{2m-2k}(h).
-\]
-Here $L_k$ and $R_{m-k}$ denote the two integrated half lists
-in the Hilbert space of the split Gram kernel, taking the adjoint
-of the left row.
-Use the frame $\gamma=0$. Before forming half lists, put the
-auxiliary vertex at transverse zero in the chosen plane. This is
-permitted separately for each integrand by translation invariance.
-The left transverse positions are then negative sums of the
-increments from that spin to the cut, the right ones positive sums
-from the cut. They depend only on the variables of their own
-half. Keep the original third coordinates. The crossing transfer
-splits exactly into the last left step and the first right step.
-Form a right column using the right data and their weights. The
-left column uses the reversed left data, conjugating their times
-and weights, so the kernel pairing restores the original integrand.
-The pairing integrated over both halves is a Hilbert inner product.
-Indeed on compact integration boxes the half-list maps are
-continuous. For each column the squared norm of the unweighted
-integrand is a diagonal value of $K$, with positive real times
-bounded below as above. Its square root times the absolute weights
-is integrable by Gaussian decay. Thus the integrals exist by
-truncation, and Fubini applies.
-
-For clarity, a reflected step uses the same length and variable
-$v_j$ and the opposite offset $-\phi_j$. At $z=ih$ we have
-\[
- \zeta_j'=-\overline{\zeta_j},\quad
- \varepsilon_j'=-\varepsilon_j,\quad
- \varepsilon_j'\cot\zeta_j'=\overline{\varepsilon_j\cot\zeta_j},
- \quad
- \varepsilon_j'\sin\zeta_j'=\overline{\varepsilon_j\sin\zeta_j}.
-\]
-Thus reversal negates the transverse increment and conjugates
-the time and weight, exactly as required. A half with $k$
-spins has $2k-1$ steps, one ending at the cut. Its squared
-norm has two independently integrated copies, hence
-$2(2k-1)$ steps, including the two independent steps in the new
-middle gap. The reflected offsets still satisfy the same bounds,
-the lengths belong to the same interval and the third coordinates
-are allowed to repeat. The squared norm is therefore itself an
-allowed average of order $2k$, and likewise for the right half.
-This proves the displayed inequality. The lower cutoff one in the
-definition of $M_m$ preserves it on taking suprema.
-Thus $\log M_m$ is convex in the even orders, taking $k=m/2-1$.
-At order two the frequency bound forces constancy. If all averages
-at order $m-2$ are constant, interpolation between orders $m-2$
-and $4m$ gives
-\[
- M_m(h)\le C_{m,L}\exp\big(6m|h|/(3m+2)\big).
-\]
-No nonconstant frequency of the finite Fourier sum can obey this
-bound on both imaginary rays. This proves constancy by induction.
-
-Let $L\to\infty$, using the real transfer bound for domination
-after substituting $l_j=t_j/\sqrt L$.
-The two steps per gap allow an open set of planar displacements
-by taking opposite nonzero offsets and varying both lengths.
-Thus for each rotation in this plane the difference of the two
-analytic densities vanishes on an open set, hence everywhere on
-the connected space of distinct lists. Odd moments vanish. The
-coordinate planes generate all rotations. Since there is no
-diagonal mass this proves Euclidean symmetry of the law.
-Coordinate reflection positivity follows by conditioning on a
-lattice plane and passing to tests in open half-spaces, with
-polynomial density by the exponential moment bound. Rotate to
-all planes. Finally if $r=o(N)$ use Proposition~\ref{prop:scale}
-and \cite[Lemma 2.1]{thermal} on every fixed window.
+By Griffiths and Wick domination the even moments are at most the Wick
+sums with critical pairs and with $|f|$ in place of $f$. The first
+bound is then \cite[Lemma 3.4 and its proof]{huang}. For the second,
+$b_r^2r^{-3}\sum_{|y|_2\le Lr}G_c(x-y)\le C_L$ for $|x|_2\le Lr$ by
+\eqref{eq:pair-majorant}, since $p_+<3$.
 \end{proof}
 
-We use the following notation for the experiment of
-\cite[Sections 37--39]{huang}. A principal average on a cube uses
-the probability measure obtained on each axis by retaining the four
-central eighths with equal weights at every subdivision. Its ball
-exponent is two. At each unit cell observe finitely many trigonometric
-labels on principal subcells, the extra sign in (39.2) there, and a
-real reading. The signals are the principal averages multiplied by
-a common gain $u$ and divided by the actual second norm $\ell(1)$
-of the unit principal average. The real reading has law
-$(1-\theta)N(\alpha x,1)+\theta N(0,16)$ at signal $x$, with $\theta$
-and $\alpha$ as in (39.3) there. Use the critical chart choices,
-including the reference law on the readings, the normalizing
-outcome $w_*$ and gain $u_0$. Log densities always refer to this
-reference. Use the exponent $\gamma$ in the connected norm
-\cite[(38.8)]{huang}, small enough for the stronger-norm estimates
-there. The finite labels and their accuracies are fixed before
-the large step $B=8^l$. Let $\mathcal B=\mathcal B_\gamma$
-be that space, $s_*$ the critical continuum conditional log density,
-and $T$ the step of \cite[Theorem 39.2]{huang}.
-
-\begin{proposition}\label{prop:chart}
-For sufficiently small fixed $c>0$ and all sufficiently large integer
-$r\le cN$, the conditional log density $s_{t,r}$ of the reading at
-zero given all the others exists as a continuous function, with
-the gain fixed by $s_{t,r}(w_*)=s_*(w_*)$. These densities range over
-a relatively compact set of $\mathcal B$ and can be made uniformly
-as close to $s_*$ as desired by choosing $c$ small and the starting
-scale large. They satisfy
-\begin{equation}\label{eq:hotstep}
-                 s_{t,Br}=T(s_{t,r})\qquad(Br\le cN).
+Put
+\[
+                W(r)=r^3d_r,\qquad r\ge1 .
+\]
+Since $1<E<2.71$, Lemma~\ref{lem:bond-production}(1) at criticality
+gives, for $1\le u\le\rho$,
+\begin{equation}\label{eq:growth}
+  c(\rho/u)^{0.28}\le\frac{W(\rho)}{W(u)}\le C(\rho/u)^{2.01},
+  \qquad
+  \frac{d_\rho}{d_u}\le C(u/\rho)^{0.99}.
 \end{equation}
-At each fixed sufficiently large starting scale $r$,
-$\|s_{t,r}-s_{0,r}\|_\gamma=O_r(t)$.
-For fixed $r$ the chart is continuous in $t$ throughout this range.
-Along any sequence with a common limit of the fields at this scale
-and with $r\to\infty$, the chart converges in norm and the limit
-depends continuously on the field law. All these functions are
-invariant under spin reversal and cube symmetries about the centre
-of cell zero. Indeed, the lattice cell contains $r^3$ sites in a
-symmetric array, the step convention ignores faces of principal
-measure zero, and the channel is equivariant.
+
+Fix $K\ge L\ge1$ and $S>0$. Let $\mathcal B_r$ be the set of bonds with
+both endpoints in $\{|x|_2\le Kr\}$. For $0\le s\le S$ let
+$\mu_{r,s}$ be the infinite-volume zero-field law with coupling
+$\beta_c-s/W(r)$ on the bonds of $\mathcal B_r$ and $\beta_c$ on all
+other bonds. It is the critical law reweighted by the bounded density
+proportional to $\exp(-(s/W(r))\sum_{e\in\mathcal B_r}B_e)$. Joint
+cumulants under $\mu_{r,s}$ are denoted by $\kappa_s$. In
+$\kappa_s(G;B_{e_1};\ldots;B_{e_k})$ the product $G$ of spins occupies
+one slot, and $\kappa_s(G)$ is the mean of $G$. The \emph{position} of a
+spin is its site and the position of a bond is its pair of endpoints.
+The distance of two positions is the least maximum-norm distance
+between a site of one and a site of the other.
+
+\begin{proposition}\label{prop:sums}
+Let $f_1,\ldots,f_\ell$ be bounded functions supported in
+$|x|_2\le L$ and let $G=\prod_{i=1}^\ell X_r(f_i)$.
+\begin{enumerate}
+\item There are $C$ and $r_0$ depending on $K,L,S$ and the $f_i$ such that
+for all $k\ge0$, $0\le s\le S$ and $r\ge r_0$
+\begin{equation}\label{eq:star}
+  \sum_{e_1,\ldots,e_k\in\mathcal B_r}
+   \bigl|\kappa_s(G;B_{e_1};\ldots;B_{e_k})\bigr|
+        \le C^{k+1}\,k!\,W(r)^k .
+\end{equation}
+\item Let $s=0$ and fix $k$. There is a function $\varpi$ on $(0,1)$ with
+$\varpi(\eta)\to0$ as $\eta\downarrow0$ such that for all
+$0<\eta<1$ and $r\ge\max(r_0,1/\eta)$
+\begin{equation}\label{eq:collision}
+  \frac{(b_rr^{-3})^\ell}{W(r)^k}
+  \sum{}^{\!*}\,
+   \bigl|\kappa_0(\sigma_{x_1}\cdots\sigma_{x_\ell};
+              B_{e_1};\ldots;B_{e_k})\bigr|\le\varpi(\eta).
+\end{equation}
+The sum is over sites $|x_i|_2\le Lr$ and bonds $e_l\in\mathcal B_r$
+for which two of the $\ell+k$ positions have distance at most
+$\eta r$.
+\end{enumerate}
 \end{proposition}
 
-\subsection{Inputs to the observation construction}
+The first part is a bound of the correct order in $k$ for the sum of
+absolute values, and the second part shows that no fixed share of this
+sum comes from nearly equal positions. For $E\ge3/2$ the sum over pairs
+of bonds of their covariances is not of order $W(r)^2$. We therefore
+integrate the spins out over nested grids and put into a constant, at
+each scale, what does not depend on the boundary. The
+constants formed by bonds alone may be large. They cancel exactly
+in the cumulants with $G$.
 
-All references to numbered formulas and results through the end
-of this section are to \cite{huang} unless otherwise indicated (in particular, Proposition~\ref{prop:chart} and Lemmas~\ref{lem:rot} and~\ref{lem:spatial}--\ref{lem:start} belong to this paper).
-We use the following order of choices.
+\subsection{Inputs}\label{subsec:inputs}
+In the rest of this section $\mu=\mu_{r,s}$ with $0\le s\le S$ and
+$r\ge r_0$. The constants $c,C>0$ depend on $K,L,S$ only, and a bar
+over an observable means subtraction of its $\mu$-mean. We use the
+following three facts.
 \begin{enumerate}
-\item Fix the spatial margin for the tree expansion (32.5),
-then the posterior accuracy for (32.17) and (38.11).
-\item Choose the finite labels with strict slack at $P_*$ and
-the determining sign, gain and outcome of (39.8). Fix the
-connected exponent smaller than all output exponents, then
-choose the step $B$ sufficiently large.
-\item Finally choose the minimum mesh resolution large and
-the fraction $c$ small. Constants in the fixed-mesh rate may
-depend on that mesh.
+\item[(I1)] There is $c_0=c_0(K,L,S)>0$ such that $D_\mu(e,\rho)\asymp d_\rho$
+for every bond $e$ and $1\le\rho\le c_0r$. If $1\le u\le\rho\le c_0r$
+and $f$ is an even function of the spins in a ball of radius $u$ with
+$\mu(f)=0$, then its prediction on the exterior of the concentric ball
+of radius $\rho$ has second norm at most $C(d_\rho/d_u)\|f\|_2$.
+\item[(I2)] Let $B$ be a set of sites in $Q_u(x)$ and let $D$ be a set of
+sites outside $Q_l(x)$, where $l\ge C_0u$. The density of the joint law
+of the spins on $B$ and $D$ relative to the product of its marginals has
+logarithm at most $C(A_l/A_u)^{1/2}$ in absolute value. If instead $B$
+has diameter at most $C_1l$ and distance at least $c_1l$ from $D$, the
+logarithm is bounded by a constant depending on $c_1,C_1$.
+\item[(I3)] For every assignment $\xi$ of the spins outside $Q_l(x)$,
+$l\ge1$, one has $|\mu(\sigma_x\mid\xi)|\le CA_l^{1/2}$.
 \end{enumerate}
-For this last choice it is enough to check the open conditions
-along every sequence
+
+For $s=0$, (I1) is Lemma~\ref{lem:bond-production}(1). For $s>0$ put
+$t=s/W(r)$, which tends to zero uniformly as $r\to\infty$. All
+couplings lie in $[\beta_c-t,\beta_c]$. Proposition~\ref{prop:scale}
+gives $W(N(t))\ge c/t\ge(c/S)W(r)$, hence $N(t)\ge c_Sr$ by
+\eqref{eq:growth}. Moreover $tW(\rho)\le SW(\rho)/W(r)\le CSc_0^{0.28}$
+for $\rho\le c_0r$. If $c_0$ is small, the hypotheses of
+Lemmas~\ref{lem:bond-production} and~\ref{lem:production-stability}
+hold up to radius $c_0r$, and together they give (I1). Statement (I2) is
+\cite[Corollary 14.10]{huang}, which includes weakened bonds. For (I3)
+the conditional mean lies between its values at the constant
+assignments $\pm1$. By Griffiths these are at most the critical
+plus-boundary mean in absolute value, which is of order $A_l^{1/2}$ by
+\cite[Theorem 14.8]{huang}. The conditional law inside a finite set of sites
+depends on the exterior only through the finitely many adjacent sites, and
+every assignment there has positive probability. Bounds that hold for
+almost every exterior assignment therefore hold for every one.
+
+\subsection{Grids, weights and a norm}
+Let $\rho_n=2^n$ and choose $n_*$ with $c_0r/2<\rho_{n_*}\le c_0r$. Put
+$m_n=n_*-n+1$. For a shift $\mathbf a\in\{0,\ldots,2^{n_*}-1\}^3$ and
+$0\le n\le n_*$ let $\Gamma_n$ be the set of sites $x$ with
+$x_i\equiv\mathbf a_i$ modulo $2^n$ for some $i$. Then
+$\Gamma_{n+1}\subset\Gamma_n$ and $\Gamma_0=\mathbb Z^3$. For
+$n\ge1$ the cells of scale $n$ are the cubes into which $\Gamma_n$
+divides $\mathbb Z^3\setminus\Gamma_n$. A cell of scale $n\ge2$ contains
+eight cells of scale $n-1$, its children, and a cell of scale one is a
+single site without children. Write $\partial P$ for the sites outside
+$P$ adjacent to $P$. They belong to $\Gamma_n$.
+
+An \emph{atom} is either a bond $e\in\mathcal B_r$, with observable
+$O_e=B_e$ and a formal variable $w_e$, or a site $|x|_2\le Lr$, with
+observable $O_x=\sigma_x$ and a formal variable $h_x$. An atom is in a
+cell $P$ if it has a site in $P$. A bond never joins two different cells
+of the same scale, so an atom is in at most one cell of each scale. Put
+$D_n(a)=\max(1,\operatorname{dist}_\infty(a,\Gamma_n))$ and
 \[
-              r\longrightarrow\infty,\qquad r/N\longrightarrow0.
+  \theta_n(a)=\min\Bigl(1,\frac{m_n^2D_n(a)}{\rho_n}\Bigr)^3 .
 \]
-Otherwise take a counterexample with $r\ge j$, $r/N\le1/j$.
-The same test works at every fixed multiple of $r$, uniformly
-on a sufficiently small compact gain interval. This does not
-assert convergence to $P_*$ along $r\sim cN$.
-
-The following table specifies where the inputs to the critical
-construction are obtained here. The left column refers to the
-second version of \cite{huang}. Only the right column concerns
-the homogeneous law at the changed temperature.
-\begin{center}
-\small
-\begin{tabular}{@{}p{.27\linewidth}p{.68\linewidth}@{}}
-\toprule
-Critical input & Verification on the present meshes\\
-\midrule
-3.5--3.8, 6.1 & Axial and doubled diagonal transfers are positive.
-The critical pair dominates every cylinder pair, giving (6.3)
-and the joint time bound in Lemma~\ref{lem:rot}.\\[3pt]
-6.2--6.4 & We only use the limiting analytic densities.
-Uniqueness on real gaps gives agreement on overlaps exactly.
-The log-length Gaussian gives an entire angular function.\\[3pt]
-6.5--6.6 & Finite Gram matrices pass to the limit entrywise.
-The reflected squared norms remain in the family.
-Periodicity and growth replace the finite-strip estimate.\\[3pt]
-16.4--16.5, 37.1 & Homogeneity and Corollary 14.10 give the
-boundary estimate. Proposition~\ref{prop:scale} and
-\cite[Lemmas 2.1 and 2.6]{thermal} give the two unpinned collars.
-See Lemmas~\ref{lem:boundaries} and~\ref{lem:adm}.\\[3pt]
-32.1, 38.1 & Nearest-neighbor separation on the mesh and
-Corollary 14.10 with pins give the two patch constructions and
-potential tails in Lemma~\ref{lem:spatial}.\\[3pt]
-32.4, 38.3 & Lemmas~\ref{lem:ends} and~\ref{lem:colored}
-use the cost verified at all outcomes in Lemma~\ref{lem:adm}.
-Their thresholds depend only on spatial bounds.\\[3pt]
-39.1 & Subdivision, the positive sign floor, the reset
-likelihood and the variance bound on subsets of the averages
-give (39.11)--(39.12) in Lemma~\ref{lem:actual}.\\[3pt]
-39.2--39.3 & Lemma~\ref{lem:actual} verifies the real-input
-identification before applying the analytic function constructed
-at the critical reference. Lemma~\ref{lem:start} proves the
-additional rate.\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-Let $A_i$ be the open block left by trimming a margin $\delta_0$
-from the faces of a unit cell, $X_i$ the vector of spins of mesh
-cubes meeting it and $\mu_i$ its marginal. A collar about the
-concentric cube of side $1-\delta_0$ separates this block from
-the others. For a density $k_i(x,y)$ of the block and collar
-relative to the product, put
+Fix a number $0<\lambda\le1$ to be chosen later. For an atom $a$ and
+$1\le n\le n_*$ define the radii
 \[
- d_i(x,x')=\int |k_i(x,y)-k_i(x',y)|\,d\mu_{\rm collar}(y).
+  R_n(e)=\frac{\lambda}{W(r)}\prod_{i=1}^n\theta_i(e),\qquad
+  R_n(x)=\lambda b_rr^{-3}\prod_{i=1}^n\theta_i(x).
 \]
-One can increase the distance by using the entire exterior from
-radius $1/2-3\delta_0/4$, denoted by the superscript $\rm ext$.
-The cost of a reading $w$ is the expectation of this distance
-for two independent draws from the one-block posterior $\nu_i^w$.
-We need this cost small for every $w$.
-
-\begin{lemma}[Hidden blocks and whole cells]\label{lem:spatial}
-For a sufficiently small fixed margin and all sufficiently fine
-meshes the estimates (32.2), (32.5), (32.6), (32.8), (32.10)
-and the two constructions of Section 38.1 hold with common
-constants for the present step fields. In particular the
-potentials of (38.2) have uniformly summable connected tails
-as in (38.6).
-\end{lemma}
-
-\begin{proof}
-By Corollary 14.10, with arbitrary additional
-pins, the conditional to marginal ratios at fixed relative clearance
-are bounded above and below. In particular the hidden density on
-$q$ blocks against the product lies between $c^q$ and $C^q$,
-also conditionally on other blocks. Each conditional log density
-of a block given other blocks changes exponentially little on
-removing pins beyond $m$ cells if all intervening blocks are pinned.
-It has an expansion in connected supports $S$ containing the block
-with $\sum_S e^{a|S|}\|h_{i,S}\|_\infty\le C$ for some $a>0$.
-
-Here are the verification and the version for whole cells needed
-later. Around a grid vertex use the walls at radii $4.5$ and $7.5$
-of Section 32.1.3, choosing one away from the possible missing
-block. With $1/r\ll\delta_0$, enlargement by two mesh spacings
-still leaves $O(\delta_0^{-1})$ patches of diameter $O(\delta_0)$
-to complete a lattice separator. When revealing one patch, each of
-the two nonnegative end predictions (local test within radius two,
-opposite test on the collar at radius ten) has a martingale
-increment bounded by $C\delta_0^{p_-/2}$ times its preceding
-mean by (14.21) and (7.1). Thus the relative drift of their
-product costs $C\delta_0^{p_-}$ per patch. At the completed wall
-the two ends are conditionally independent. This gives (32.2) with
-$\xi=C\delta_0^{p_--1}$, also after earlier whole cells or patches
-are revealed. Use $\xi<1/(64M)$ for the fixed number $M$ of collar
-pieces in (32.4). For clarity we derive the tree estimates on the mesh. Let $K_D$
-be the law of a patch inside radius two at a grid vertex, with
-the prescribed pins. Let $K_D^0$ use only the pins within
-radius fourteen. Reveal the collar at radii $9.9$ through $10.1$.
-It separates the patch from the omitted pins by the ordinary
-nearest-neighbor property. The wall argument gives, for the
-conditional law $K_D^H$ with this collar prescribed,
+For a formal power series $f=\sum_\alpha f_\alpha(\xi)(w,h)^\alpha$
+whose coefficients are functions of spins let
 \[
-  (1-\alpha)K_D^0\le K_D^H\le(1+\alpha)K_D^0,
-               \qquad \alpha=\xi/2.
+        \trip{f}_n=\sum_\alpha\sup_\xi|f_\alpha(\xi)|\,R_n^\alpha .
 \]
-The same inequalities hold for $K_D$ by averaging. Pins already
-in $D$ can be omitted from the draw. Thus with probability
-$1-\alpha$ use $K_D^0$, and otherwise draw the collar in order
-and use the probability $(K_D^H-(1-\alpha)K_D^0)/\alpha$.
-It is bounded by $2 K_D^0$. The collar is covered by its
-intersections with radius-$3/2$ cubes about vertices at distance
-ten, $M=21^3-19^3$ pieces in all. At each child add previous
-pieces to the pins. This is (32.4) with mesh spins.
+This is submultiplicative, it does not increase under conditional
+expectation of the coefficients, it does not increase with $n$, and
+subtraction of the mean costs at most a factor two.
 
-Truncate the recursion at depth $h$ by using the true conditional
-law at unfinished nodes. The chain rule gives the original
-law. For a fixed tree shape, successive child draws are
-absolutely continuous against the true conditional laws, since
-$2K_D^0\le 2K_D/(1-\alpha)$ at each expanded node.
-Induct on the ordered prefix to obtain this for the joint draws,
-so overlap assignments are consistent and the residual bound
-applies. Integrating the final residual against probabilities
-bounds a fixed shape by $2K_D^0$ at its root, without multiplying
-constants down the tree. The probability of any unfinished branch
-is at most $(M\alpha)^h$ by the expected size of generation $h$.
-Hence the tree is almost surely finite. For $q$ branches there
-are $1+(M-1)q$ leaves. Relative to the single leaf contribution
-$(1-\alpha)K_D^0$ each nontrivial tree including its probability
-costs at most $2\alpha^q\le\xi^q$.
-
-Declare the union $S(\tau)$ of the radius-sixteen cubes of cell
-indices about the vertices in the tree. Consecutive cubes overlap
-and this union accounts also for earlier pins intersecting a local
-restriction, with room for mesh rounding. With $V=33^3$ its size is
-at most $V(1+Mq)$. Thus the sums through successive depths with
-weight $e^{a|S(\tau)|}(2\xi)^q$ are bounded by iterating
-$x\mapsto e^{aV}(1+2\xi x^M)$ from zero. For $aV\le1/(16M)$,
-$\xi\le1/(64M)$, the interval $[0,1+1/(4M)]$ is invariant.
-This gives (32.5). For regular pins out to $m$ truncate at
-$h=\lfloor m/16\rfloor$. Finished trees agree on changing
-the exterior, each law dominates the same leaf term, and
-unfinished terms are bounded by $2(M\alpha)^h K_D^0$.
-The resulting log change is $O(e^{-cm})$ for $m\ge32$.
-Taking $D$ to be one trimmed block with all other intervening
-blocks pinned gives (32.8), with bounded $m$ handled by clearance.
-This proves (32.6) as well, by comparing with and without any
-specified distant spins and integrating nonnegative tests.
-
-For (32.10) use the collar about the individual trimmed block.
-Its distance to both that block and all other blocks is at least
-a constant times $\delta_0$ in cell units. Denote a prescription
-on any finite set of other blocks by $z$. The density of its
-conditional collar law against the original one is bounded by
-$C_{\delta_0}$ by (14.21), independently of the size of this set.
-Writing $p(x_i\mid z)$ relative to $\mu_i$ gives
+We call a series even or odd according to the parity of its degree in
+the variables $h$. We say that a series $f$ \emph{respects spin reversal}
+if
 \[
- \begin{aligned}
- p(x_i\mid z)&=\int k_i(x_i,y)\,d\mu_{\rm collar}(y\mid z),\\
- |\log p(x_i\mid z)-\log p(x_i'\mid z)|
-      &\le C_{\delta_0}|p(x_i\mid z)-p(x_i'\mid z)|
-       \le C_{\delta_0}'d_i(x_i,x_i').
- \end{aligned}
+        f(-\sigma;w,h)=f(\sigma;w,-h) ,
 \]
-The first line uses separation, the second the lower clearance
-bound on $p$. The same log change bound holds on the finite
-joint density since the other marginal cancels.
-
-To obtain (38.1)--(38.2), divide the one-block tree law by its
-leaf contribution. The nontrivial density ratios have weighted
-sum at most $1/(4M)$ by (32.5). The leaf log density is bounded
-by clearance and has fixed support. Unions of supports rooted
-at $i$ are connected, so the log series yields
-$h_i=\sum_{S\ni i}h_{i,S}$ with the claimed weighted bound.
-Use the product resampling formula (32.26) with independent
-marginals and set $\varphi_{i,S}=B_i^S h_{i,S}$. This costs
-at most twice the norm. To see the density identity, on a large
-finite set $J$ apply (32.27) to its joint log density. In
-the share at $i$ one can replace the joint log by $h_i(J)$,
-its one-site conditional log, since the subtracted function
-is independent of $i$. For the infinite-grid version work first
-with a fixed finite varying set $D$ and the log of its conditional
-density with the exterior fixed. Its $i$-share for $i\in D$ is
-the corresponding share of $h_i$ with averaging restricted to
-$D$. Equivalently, on a larger set $J\supset D$ condition on
-all blocks outside $J$ and apply (32.27) there. The shares use
-the full $h_i$, with averaging restricted to $J$. In differences
-at fixed $J\setminus D$ only terms meeting $D$ survive and each
-fixed support stabilizes to its full share as $J$ increases.
-Their sum converges absolutely since
+that is, if the coefficients of its even part are even functions of the
+spins and those of its odd part are odd functions. A sum of
+(variable)$\cdot$(observable) over atoms has this property. All laws are
+invariant under spin reversal, so sums, products, conditional expectations
+and subtraction of the mean preserve it. It also remains true if only some of
+the monomials are kept. Hence all series below respect spin reversal. Write
+$f^+,f^-$ for the even and odd parts and $f^\bullet$ for the part of $f^+$ of degree at
+least two in $h$. The sizes of the two parts are
 \[
- \sum_{i,S:\ S\cap D\ne\varnothing}
-      e^{a'|S|}\|h_{i,S}\|_\infty
- \le C \sum_{k\in D}\sum_{i\in\Z^3}
-                  e^{-(a-a')|i-k|_\infty},\qquad 0<a'<a .
+  g^+_n=\alpha_n=\frac{W(\rho_n)}{W(r)},\qquad
+  g^-_n=\gamma_n=\frac{\rho_n^3A_{\rho_n}^{1/2}}{r^3A_r^{1/2}} .
 \]
-These differences give the conditional log ratios on $D$
-and hence (38.2) after normalization. The same bound with a
-further decrease of $a'$ gives (38.6), since a term with nonzero
-residual under projection to radius $L$ has $|S|\ge L$.
-Every finite replacement is legitimate by the bounds $c^{|D|}$
-and $C^{|D|}$ on the finite conditional density, obtained by
-successive clearance and martingale convergence.
+By \eqref{eq:growth} and the bounds on ratios of $A$ the following hold
+for $1\le i\le j\le n_*$ and every $q\ge0$.
+\begin{equation}\label{eq:numerics}
+\begin{gathered}
+  \gamma_j\le C\alpha_j\le C',\qquad
+  \sum_{i\le j}m_i^q\alpha_i\le C_q\,m_j^q\alpha_j,\qquad
+  \sum_{i\le n_*}m_i^q\alpha_i\le C_q,\\
+  \frac{\gamma_i^2}{\alpha_i}\le
+     C\Bigl(\frac{\rho_i}{\rho_j}\Bigr)^{2.49}\frac{\gamma_j^2}{\alpha_j},
+  \qquad
+  \gamma_i^2\le C\Bigl(\frac{\rho_i}{\rho_{n_*}}\Bigr)^{6-p_+}.
+\end{gathered}
+\end{equation}
+Indeed $\gamma_j/\alpha_j=(A_{\rho_j}/A_r)^{1/2}d_r/d_{\rho_j}$ is at
+most $C(\rho_j/r)^{0.99-p_+/2}$ with $p_+/2<3/4$. The sums converge
+geometrically because $\alpha_i\le C(\rho_i/\rho_j)^{0.28}\alpha_j$ and
+$m_i\le m_j(1+j-i)$. The second line uses
+$A_{\rho_i}/A_{\rho_j}\le C(\rho_j/\rho_i)^{p_+}$,
+$\alpha_j/\alpha_i\le C(\rho_j/\rho_i)^{2.01}$ and
+$6-p_+-2.01>2.49$.
 
-The change bound for the entire potential and its projections
-follows by applying (32.10) to both log terms in $h_i(J)$.
-Project to a fixed finite set by product integration and let
-$J$ grow, using (32.8). Product projection commutes with
-the share at a retained site by (32.26), and kills it if the
-site is removed. Each independent averaging preserves the
-coordinate change bound, with at most a factor two for the
-difference in the share. Exhaust again using the connected
-tail. This proves the required bound on $\varphi_i$ and
-$P_L\varphi_i$.
-
-For the second construction pin all trimmed blocks and reveal
-whole cells including their gaps in a fixed order. This uses the
-same patch law with an enlargement of each cell small enough
-to stay within radius two of its lower vertex. The prescribed
-earlier cells are extra pins for the current draw. Assign each
-cell an independent tree shape with the probabilities above.
-The prefix argument proves consistency. Since earlier cell
-indices used in any restriction belong to the declared support,
-disjoint support components do not read each other's draws.
-Deleting one such component leaves every conditional kernel of
-the others unchanged. This proves the factorization used below.
-\end{proof}
-
-\begin{lemma}[Two boundaries]\label{lem:boundaries}
-Along $r\to\infty,\ r/N\to0$, take any fixed radii $0<a_1<a_2$ in rescaled units. The
-centred density kernel $K_r$ between the inner cube and the
-exterior of the outer cube satisfies
+\subsection{The exact recursion}
+For a cell $P$ let $V_P$ be the sum of (variable)$\cdot$(observable) over
+the atoms in $P$. Given the spins outside $P$, the law in $P$
+depends only on $\partial P$. Hence there are a series $c_P$ with
+constant coefficients and a series $u_P$ whose coefficients are functions
+of the spins on $\partial P$ such that
 \[
-       \|K_r-D_r\|_{2}\longrightarrow\|K_*-D_*\|_{2},
+   \mu(e^{V_P}\mid\xi)=\exp(c_P+u_P(\xi)),\qquad \mu(u_P)=0 ,
 \]
-where $D$ is any fixed sum of products of bounded continuous
-cylinders on the two open regions, $K_*$ is the corresponding
-centred kernel at $P_*$, and norms use two independent copies.
-Shifting either radius by $O(1/r)$ is allowed.
-\end{lemma}
-
-\begin{proof}
-For the boundary cost use only the upper increment estimate of
-Section 16.2. In Lemma 16.4 the large-set odds parameter is
-bounded by Corollary 14.10 after all pins. Separation and the
-common part of that channel therefore give (16.13) and the
-comparison with the completed half-spaces. The translated
-information difference in (16.14) is valid because the unpinned
-law is homogeneous. In its notation, for a local model region
-$H$ (intersection or union of the relevant half-spaces),
-$H_h=H+h{\bf1}$ and the translated part
-$V_j^+=(\partial B\setminus H)+j{\bf1}$, put $a(j)=I(H;V_j^+)$.
-Because $H\subset H_h$, the chain rule and translation give
-$I(H_h;V_j^+\mid H)=a(j-h)-a(j)$. For a boundary displacement of $h$ sites
-on a patch of radius $d$, the average of the translated part
-costs $C_\alpha h/d$ by telescoping over translates of order
-$\alpha d$. The remaining $O(1/\alpha)$ small patches have
-squared odds parameter $O(\alpha^{p_-})$ by (14.21). Hence the
-induction constant is multiplied by $C\alpha^{p_--1}$, less than
-one half for small fixed $\alpha$. This proves the same bound
-$C h/d$ for the layer information as in (16.12). Cover the
-moved boundaries by a fixed number of such patches at $d\asymp r$
-as in Section 16.2.2. Since the densities are uniformly bounded
-above and below, the entropy increment controls the squared
-second norm of the change by Taylor's formula for $x\log x$
-about the projected density. Shrinking the inner region and
-receding the exterior by $3\eta$ costs $O(\sqrt{\eta+1/r})$
-in second norm. We use no lower spin correlation bound here.
-
-Place independent finite noisy readings between the new and old
-boundaries, one just inside $a_1$, one just outside $a_2$.
-Apply \cite[Lemma 2.6]{thermal} on the full unpinned lattice.
-For fixed $\eta$ and error $\epsilon'$ all its auxiliary windows
-fit by Proposition~\ref{prop:scale} for large $r$. For two end
-tests of first norm one, replace first one and then the other by
-its prediction from the respective reading. At the second use the
-first prediction averaged over noise is supported on the first
-collar and has first norm at most one. Take the inner end of this
-second comparison large enough to include the first collar.
-The covariance error is
-at most $2\epsilon'$. On normalized indicators this proves that
-the smaller kernel is within $2\epsilon'$ in supremum of the
-projection of the centred reading kernel under the product law.
-Its second norm is thus at most $2\epsilon'$ plus the reading
-kernel norm. The finite table converges, with positive limiting
-bin probabilities, and in the limit its norm is at most
-$\|K_*\|_2$ by projection. Send $\epsilon'$ and then $\eta$
-to zero. Testing on product cylinders gives the reverse inequality
-by density, and the cross term in the squared distance to $D$.
-This proves the stated convergence. The set of mesh cubes meeting
-an open region may be bracketed by rounding the two boundaries
-in opposite directions, by monotonicity of the projected norms.
-
-\end{proof}
-
-\subsection{Screening at prescribed readings}
-
-\begin{lemma}[End weights]\label{lem:ends}
-Under Lemma~\ref{lem:spatial}, choose $\epsilon>0$ sufficiently
-small using only its constants. In a regular cubical annulus of
-inner radius $R$ and width $l$ in cell units, prescribe arbitrary
-readings of cost at most $\epsilon$ in its middle third $G$.
-Place separate nonnegative weights on the two ends, assuming
-finite positive normalizers. Under the resulting law $\mathbb P_w$,
-nonnegative tests $F,H$ on opposite ends with positive finite means
-satisfy the estimate of (32.17),
+where $\xi$ is the assignment outside $P$. An atom in $P$ that is in no
+child of $P$ is called new. If $P$ has scale $n$, the new atoms lie
+entirely in $\Gamma_{n-1}$. Let $V_P^{\rm new}$ be their part of $V_P$.
+Given the spins on $\Gamma_{n-1}$ and outside $P$ the children are
+independent. With
 \[
- \left|\log\frac{\mathbb E_w[FH]}{\mathbb E_w F\,\mathbb E_w H}
-             \right|\le C(1+R+l)^2 e^{-cl}.
+   Y_P=\sum_{Q\ {\rm child\ of}\ P}u_Q+\overline V{}_P^{\,\rm new},\qquad
+   \mathcal E_P=\log\mu(e^{Y_P}\mid\xi)-\mu(Y_P\mid\xi)
 \]
-Use the first and last thirds of blocks as ends, with any additional
-spin regions beyond the annulus having positive clearance from its
-blocks. Independent noises are allowed on each end. We take
-$l$ larger than a fixed constant.
-\end{lemma}
+this gives
+\[
+  u_P=\mu(Y_P\mid\xi)+\overline{\mathcal E}_P,\qquad
+  c_P=\sum_Qc_Q+\mu(V_P^{\rm new})+\mu(\mathcal E_P).
+\]
+Iterate these identities, using the tower property. We obtain
+\begin{equation}\label{eq:recursion}
+  u_P=\sum_{a\ {\rm in}\ P}({\rm variable})\,\mu(\overline O_a\mid\xi)
+        +\sum_{P'\subseteq P}\mu(\overline{\mathcal E}_{P'}\mid\xi),
+\end{equation}
+where $P'$ runs over the cells of all scales contained in $P$, and
+\begin{equation}\label{eq:constants}
+  c_P=\sum_{a\ {\rm in}\ P}({\rm variable})\,\mu(O_a)
+         +\sum_{P'\subseteq P}\mu(\mathcal E_{P'}).
+\end{equation}
+The series $\mathcal E_P$ is a sum over $j\ge2$ of $j$-linear
+expressions in $Y_P$. Expanding the exponential and the logarithm shows
+that it is majorized by
+\begin{equation}\label{eq:majorant}
+     \mathsf m(x)=-\log(2-e^x)-x=x^2+\cdots ,\qquad x=\trip{Y_P}_n,
+\end{equation}
+which has nonnegative coefficients and is finite with all its
+derivatives for $x\le1/4$. In particular the part of $\mathcal E_P$ formed
+by products that contain factors of norms $x_1,x_2$ from two given parts
+of $Y_P$ has norm at most $Cx_1x_2$.
 
-\begin{proof}
-We give the comparison for fixed readings. First use finite ends
-and integrate independent end noises into the tests and weights.
-Write $u,x,v$ for the inner, middle and outer variables, and $p$
-for their density against the product of the two separate end
-marginals and the individual middle block marginals. Group each
-additional region as one variable in its end. At this stage all
-spin spaces are finite and all admissible assignments have positive
-mass. Put $\mu=\bigotimes_{i\in G}\nu_i^{w_i}$ and
-\[
- Z(u,v)=\int p(u,x,v)\,d\mu(x),\qquad
- f_v(x)=\log\frac{p(u',x,v)}{p(u,x,v)} .
-\]
-Thus the two-end density is proportional to $Z$ before applying
-the separate weights. We bound a mixed difference of $\log Z$.
+\subsection{Outward prediction}
+We say that a series $f$ is \emph{carried by} a cell $P'$ if each of its
+coefficients is a function of the spins on $\partial P'$ and each of its
+monomials contains an atom in $P'$. The series $u_{P'}$ and
+$\mathcal E_{P'}$, and every series obtained from them by keeping only
+some of the monomials, are carried by $P'$ and respect spin reversal.
 
-First condition on $x$. Cover the separating collar at radius
-$R+l/2$ by $O((1+R+l)^2)$ unit patches. For each such patch,
-the log ratio for adding $v$ to the pins $x$ and the previously
-revealed patches is $O(e^{-cl})$ by (32.6), since it has order
-$l$ layers of pinned blocks and earlier patches are allowed.
-The chain rule gives the sum of these bounds for the collar.
-The law of $u$ given the collar and $x$ is unaffected by $v$.
-By averaging and taking ratios for $u,u'$ and $v,v'$ we have
-\[
- \|f_v-f_{v'}\|_\infty\le C(1+R+l)^2e^{-cl}.
-\]
-For $i\in G$ let $a_i,b_i$ denote its distances in the radial
-coordinate to the two edges of the middle third, so $a_i+b_i=l/3$.
-Let $\omega_i$ denote oscillation in the $i$th variable alone.
-In the difference of $f_v$ at two values of $x_i$ only the
-one-site log conditionals at $u,u'$ enter. Truncating both to
-the cube of radius $\lfloor a_i/4\rfloor$ makes them identical,
-so $\omega_i f_v\le C e^{-c a_i}$ by (32.8).
-For bounded distances use the uniform log bounds by clearance.
-
-For $0\le t\le1$ use the probability
-\[
- d\rho_v=Z_t(u,u',v)^{-1}p(u,x,v)^{1-t}p(u',x,v)^t\,d\mu(x).
-\]
-In the conditional update at $i$, keep the product reference
-$\nu_i^{w_i}$ and replace both hidden log conditionals by those
-on the cube of radius $\lfloor b_i/4\rfloor$, then normalize.
-This gives a probability update $K_i$ independent of $v$.
-The cube stays within the regular annulus. If two unnormalized
-log densities differ by $\delta$ in supremum their normalized
-ratios lie between $e^{-2\delta}$ and $e^{2\delta}$. Thus by
-(32.8) the update differs from the true update by $Ce^{-c b_i}$
-in total variation, for both $v,v'$.
-
-Write $q$ for its density against $\nu_i^{w_i}$. This density
-is bounded by clearance. The single-coordinate estimate (32.10)
-applied to the truncated set gives
-$|q(x_i)-q(x_i')|\le C d_i(x_i,x_i')$. Thus
-\[
- \int|q-1|\,d\nu_i^{w_i}
- \le\iint |q(x_i)-q(x_i')|\,d\nu_i^{w_i}(x_i)d\nu_i^{w_i}(x_i')
- \le C\epsilon .
-\]
-This holds independently of the other inputs. Changing another
-site $j$ therefore changes the update in variation by at most
-$C\epsilon$. If $j$ is inside the truncation we can also truncate
-again just short of $j$ and use (32.8). Outside, its influence
-is zero. Consequently a common influence bound is
-\[
- M_{ij}=C\min\{\epsilon,e^{-c|i-j|_\infty}\}\quad(i\ne j),
- \qquad M_{ii}=0 .
-\]
-Choose $0<\kappa<c$ below all the decay exponents and put
-$w_i'=e^{-\kappa b_i}$. Then
-\[
- \sup_i\sum_j M_{ij}w_j'/w_i'
- \le C\sum_{d\ge1}(d+1)^2 e^{\kappa d}
-          \min(\epsilon,e^{-cd})\le\tfrac12
-\]
-for small enough $\epsilon$ by dominated convergence.
-
-Set $[g]=\sum_i w_i'\omega_i g$, $n=|G|$ and
-$K=n^{-1}\sum_i K_i$. Resampling at $i$ removes its oscillation.
-At $j\ne i$ the new oscillation is at most
-$\omega_jg+M_{ij}\omega_i g$, by varying first the function and
-then the probability. Invariance under the true updates and the
-variation error give
-\[
- [Kg]\le(1-1/(2n))[g],\qquad
- |\rho_v(g-Kg)|\le \frac Cn\sum_i e^{-cb_i}\omega_i g
-                    \le\frac Cn[g].
-\]
-On the fixed finite set, $\operatorname{osc}(K^k g)$ tends to
-zero since all $w_i'>0$. Hence
-\[
- |(\rho_v-\rho_{v'})g|\le \frac{2C}{n}\sum_{k\ge0}[K^k g]
-                           \le4C[g].
-\]
-The derivative of $\log Z_t$ is $\rho_v f_v$. Comparing to
-$v'$ costs at most $4C[f_v]+\|f_v-f_{v'}\|_\infty$. Since
-$[f_v]\le C n e^{-\kappa l/3}$ and
-$n\le C l(1+R+l)^2$, integration in $t$ gives, for some $c'>0$,
-\[
- \left|\log\frac{Z(u',v) Z(u,v')}{Z(u,v)Z(u',v')}\right|
-                    \le C(1+R+l)^2 e^{-c'l}.
-\]
-Multiply the two product bounds by the separate weights on both
-copies and $F(u)H(v)$, then integrate. One obtains the claimed
-estimate, uniformly at every outcome. Finite restrictions followed
-by approximation and monotone truncation allow infinite ends
-and integrable nonnegative tests.
-\end{proof}
-
-\begin{lemma}[Conditional expansion]\label{lem:colored}
-With the same spatial hypotheses there are $b,\gamma_0>0$ and
-an accuracy threshold $\epsilon>0$ such that if (38.10) holds
-at each output, the conclusions of Proposition 38.3 hold.
-Here the channels are supported on the hidden blocks, have
-positive likelihoods continuous in first mean, and have marginal
-densities bounded above and away from zero. In particular the
-log ratio at zero after subtracting its marginal log ratio has
-a uniform connected sum bound with exponent $2b$. Its error
-from conditioning only up to distance $m$ is $O(e^{-cm})$
-in supremum. The normalized conditional log density after
-subtracting its marginal log density has a uniform bound in
-$\mathcal B_{\gamma_0}$. Posterior expectations on fixed sets
-of hidden blocks converge independently of the exterior.
-\end{lemma}
-
-\begin{proof}
-We verify the expansion condition with spare room that will be
-used at fixed mesh. Take a finite box $D$, conditioning on the
-hidden exterior. Its hidden density after the readings is
-proportional to (38.2) against
-$\mu=\bigotimes_{i\in D}\nu_i^{w_i}$ by Bayes' rule. Write
-$P_L$ for integration outside the radius-$L$ cube of a potential
-root against independent original block marginals. Use
-\[
- A_i=P_L\varphi_i,\quad c_i=\mu A_i,\quad f_i=e^{A_i-c_i}-1,
- \qquad f_{i,S}=\exp(\varphi_{i,S}-P_L\varphi_{i,S})-1.
-\]
-Here $A_i$ now denotes the projected potential.
-Use each main cube and each residual support meeting $D$,
-with outside hidden values fixed. This changes the interaction
-only by an exterior constant. Besides the one-site marginals
-and the factors $e^{c_i}$ we have an integral of the product of
-$1+f$. Its expansion assigns a family of labels the expectation
-of the product of their $f$'s. These weights factor over disjoint
-support components by independence.
-
-For a label $e$ with support $S_e$ we seek majorants $d_e$ so
-that for any finite family $J$ of distinct labels
-\[
- \left|\mu\prod_{e\in J}f_e\right|\le\prod_{e\in J}d_e,
- \qquad \sup_k\sum_{e:\,k\in S_e}e^{6b|S_e|}d_e\le b.
- \tag{C}\label{eq:ourC}
-\]
-Take $b>0$ with $10b<a$ small enough for the tail estimate in
-Lemma~\ref{lem:spatial}. For residuals take $d_{i,S}=\|f_{i,S}\|_\infty$.
-Since $\|f_{i,S}\|_\infty\le C\|\varphi_{i,S}\|_\infty$
-and a nonzero residual reaches beyond $L$, their sum in
-\eqref{eq:ourC} is below $b/8$ for large fixed $L$.
-
-Let $q=(2L+1)^3$. For a main term compare $A_i(X)$ with
-$A_i(X')$ on independent posterior product draws, keeping its
-exterior fixed. The change estimate from Lemma~\ref{lem:spatial}
-and sequential replacement of coordinates give
-\[
- \begin{split}
- \mu|f_i| &\le C\mu|A_i-c_i|\le C\mathbb E|A_i(X)-A_i(X')|\\
- &\le C\sum_{j\in D\cap Q_L(i)}
-          \mathbb E d_j(X_j,X_j')\le C q\epsilon,\qquad
- \|f_i\|_\infty\le C .
- \end{split}
-\]
-Each intermediate vector has the same product law. In particular
-$\mu |f_i|^{2q}\le C^{2q}q\epsilon$. Partition any collection $J$
-of main labels into its $q$ residue classes $J_\lambda$ modulo
-$2L+1$ in each coordinate. Applying H\"older between classes
-and independence inside each gives the full (38.11) estimate
-\[
- \begin{split}
- \left\|\prod_{i\in J} f_i\right\|_{2,\mu}
- &\le \prod_{\lambda=1}^{q}
- \left(\mu\prod_{i\in J_\lambda}|f_i|^{2q}\right)^{1/(2q)}
- =\prod_{i\in J}(\mu|f_i|^{2q})^{1/(2q)}
- \le \big(C_L\epsilon^{1/(2q)}\big)^{|J|}.
- \end{split}
-\]
-Take $d_i=C_L\epsilon^{1/(2q)}$. At most $q$ main cubes
-contain a site. Choose $\epsilon$ after $L$ to have
-$q e^{6bq} C_L\epsilon^{1/(2q)}\le b/8$. Thus the two classes
-together use at most $b/4$ of the rooted sum in \eqref{eq:ourC},
-even with the second norm on their products.
-
-By Lemma 38.2 the logarithm is a sum over connected families,
-with repeated labels allowed in the logarithm. Its coefficients
-$L_{\mathbf n}$ obey
-\[
- \sup_k\sum_{\mathbf n:\ k\in\bigcup_{n_e>0} S_e}
- \exp\left(4b\sum_e n_e |S_e|\right)
-       \|L_{\mathbf n}\|_\infty\le b .
- \tag{C$^{\prime}$}\label{eq:ourCprime}
-\]
-Use finite lists first. At fixed $D$ the residuals touching it
-have summable supremum norms, so the products and these local log
-series pass to the full list. In a difference between prescriptions
-at zero, only the change of the marginal at zero, the finitely many
-$c_i$ meeting zero, and connected terms touching zero survive.
-All terms inside the box have their infinite-grid values. A term
-reaching distance $m$ has total size at least $m$, hence the tail
-costs $2be^{-2bm}$ even with weight $e^{2b|\cup S_e|}$.
-The $c_i$ have bounded cost at fixed $L$. Positive integration
-over exteriors preserves the ratio bounds. Continuity of each
-term follows by first-mean continuity in the finitely many
-integrated variables. Normalize the limiting ratio by the
-one-site marginal using item two after (38.8), obtaining the
-asserted $\gamma_0$.
-
-For a local hidden test $H$ with $\|H\|_\infty\le1$ on a
-fixed connected set $S$, insert $1+zH$ as one label with cost
-$|z|$, say $|z|e^{6b|S|}<b/4$. The linear coefficient of the
-log is its posterior expectation. Terms contributing to it
-must meet $S$, so the same boundary estimate and Cauchy's formula
-give uniform convergence over this entire unit ball. This is
-convergence in variation on the specified blocks. It applies
-also to averaging over exteriors since the bounds are uniform.
-\end{proof}
-
-\subsection{Verification for the two mesh sizes}
-\begin{lemma}[Admissible inputs]\label{lem:adm}
-At mesh resolutions $r$ and $Br$ in the range of
-Proposition~\ref{prop:chart} the following properties hold.
+\begin{lemma}\label{lem:outward}
+Let $P$ be a cell of scale $n$ and let $\xi$ be any assignment of the
+spins outside $P$.
 \begin{enumerate}
-\item For Lemma 37.1 we have (37.2) on the fixed signal lists,
-the convergence (16.16) along $r\to\infty,\ r/N\to0$ and
-the accuracy (37.6) at each finite label.
-\item For Theorem 32.4 and Proposition 38.3 we have the spatial
-estimates of Lemma~\ref{lem:spatial}, (39.4)--(39.6) and
-(38.10) at every joint outcome. In particular the bounds of
-Lemmas~\ref{lem:ends} and~\ref{lem:colored} are uniform.
-\item For (39.8) we have a continuous solution for the gain
-with a nonzero determining derivative. The chart has the
-continuity, compactness and closeness in Proposition~\ref{prop:chart}.
+\item For every atom $a$ in $P$
+\[
+  R_n(a)\,|\mu(\overline O_a\mid\xi)|\le
+     C\lambda\,m_n^6\rho_n^{-3}g_n^\pm ,
+\]
+with the upper sign for a bond and the lower sign for a site.
+\item Let $P'\subseteq P$ be a cell of scale $j$ and let $f$ be an even
+or odd series that is carried by $P'$ and respects spin reversal. Then
+\[
+  \trip{\mu(\overline f\mid\xi)}_n\le
+     C\,m_n^6\,\frac{g_n^\pm}{g_j^\pm}
+        \Bigl(\frac{\rho_j}{\rho_n}\Bigr)^3\trip{f}_j ,
+\]
+with the upper sign for even $f$ and the lower sign for odd $f$.
 \end{enumerate}
-These assertions use one resolution at a time. For the two
-together we require $Br\le cN$.
 \end{lemma}
 \begin{proof}
-Take the smaller accuracy $\epsilon$ from Lemmas~\ref{lem:ends}
-and~\ref{lem:colored}. At $P_*$ choose the trigonometric channel
-of Lemma 37.1 with exterior cost strictly below $\epsilon/18$
-before the sign. Fix the channel, its compact gain interval
-$J$ about $u_0$ with this property, and its positive likelihood
-floor $\eta_0$. The same choices apply in coarse units by critical
-scale covariance.
+Recall that $D^3d_D=W(D)$ and $D^3A_D^{1/2}$ are increasing in $D$ up to
+constant factors.
 
-First verify signal convergence along $r\to\infty$, $r/N\to0$.
-For each fixed principal measure and its smoothings the mass of
-a ball of relative radius $h$ is at most $Ch^2$. Thus in every
-pair integral the diagonal contribution up to $h$ is
-$O(h^{2-p_+})$ by the critical pair majorant, even below
-the mesh size. Cross terms have this bound too. By smoothing
-and Lemma~\ref{lem:rot} we have joint convergence with fixed
-bounded continuous cylinders. The second norms converge to
-their strictly positive critical values. Wick domination gives
-uniform exponential moments of a small multiple of each squared
-normalized signal. The same proof works with $Br$ in place of $r$
-for each fixed $B$.
+(1) Let $D=D_n(a)$. We claim that
+$|\mu(\overline O_a\mid\xi)|$ is at most $Cd_D$ for a bond and
+$CA_D^{1/2}$ for a site. For bounded $D$ this is trivial, and for a site
+it is (I3). Let $a=e$ be a bond, let $z\in P$ be one of its endpoints and
+let $g$ be the prediction of $\overline B_e$ on the exterior of the ball
+of radius $D/2$ about $z$. By (I1) its second norm is at most $Cd_D$. It
+depends only on the sites adjacent to this ball. By the second
+clause of (I2) the conditional law of these spins given $\xi$ has
+density at most $C$ relative to their law under $\mu$. Hence
+$|\mu(\overline B_e\mid\xi)|=|\mu(g\mid\xi)|\le C\mu(|g|)\le Cd_D$.
+Now multiply by $\theta_n(a)\le m_n^6(D/\rho_n)^3$ and use the stated
+monotonicity.
 
-Let $k_r$ now denote the uncentred block-exterior density, with
-the two radii $1/2-\delta_0$ and $1/2-3\delta_0/4$. For a finite
-label $f$ write $L_f(x,u)$ for its likelihood at gain $u$
-and $p_f$ for its integral. The cost is exactly
-\[
- e_r(f,u)=\mathbb E
- \frac{L_f(X,u)L_f(X',u)}{p_f^2}
-           |k_r(X,Y)-k_r(X',Y)|,
-\]
-where $X,X'$ are independent block draws from the prior and
-$Y$ is an independent exterior. For a cylinder sum $D$ use
-$e_r^D$ for the corresponding expression replacing $k_r$ by $D$.
-Averaging out the unused block in each of the two error terms
-and using $L_f^2\le L_f$ gives
-\[
- |e_r(f,u)-e_r^D(f,u)|
- \le 2\|L_f/p_f\|_2\|k_r-D\|_2
- \le 2\eta_0^{-1/2}\|k_r-D\|_2 .
-\]
-The critical continuum cost satisfies the same estimate. Given
-any sequence of labels and gains, pass to a constant label and
-a convergent gain subsequence by finiteness and compactness.
-For bounded continuous $D$ as in Lemma~\ref{lem:boundaries}
-we have convergence of $p_f$ and $e_r^D$ by joint convergence
-on the three independent draws. There are such sums arbitrarily
-close to the limiting kernel in second norm. Lemma~\ref{lem:boundaries}
-also applies to uncentred densities by including the constant one.
-Therefore
-\[
- \sup_{f,\,u\in J}|e_r(f,u)-e_*(f,u)|\longrightarrow0
-\]
-where the supremum ranges over all retained labels $f$ and gains
-$u\in J$. In particular the estimate holds for the least likely label.
-The same proof at the other resolution establishes (37.6) with
-the chosen slack. This proof fixes the positive floor before the
-kernel approximation.
+(2) For $j=n$ the left side is at most $2\trip f_n$ and the claim is
+trivial. Let $j<n$ and
+$D'=\operatorname{dist}_\infty(P',P^c)+\rho_j$. Each coefficient
+$f_\alpha$ is a function on $\partial P'$. We claim that
+\begin{equation}\label{eq:coefficient}
+  |\mu(\overline f_\alpha\mid\xi)|\le C\sup|f_\alpha|\cdot
+  \begin{cases} d_{D'}/d_{\rho_j},&f\ {\rm even},\\
+                (A_{D'}/A_{\rho_j})^{1/2},&f\ {\rm odd}.\end{cases}
+\end{equation}
+This is trivial if $D'\le C\rho_j$. Otherwise the odd case follows from
+the first clause of (I2), since $f_\alpha$ has mean zero. In the even case
+let $g$ be the prediction of $\overline f_\alpha$ on the exterior of the
+ball of radius $D'/4$ about the centre of $P'$. Its second norm is at most
+$C(d_{D'}/d_{\rho_j})\sup|f_\alpha|$ by (I1), and conditioning on $\xi$ is
+treated as in part one.
 
-Each probability of the additional sign (39.2) lies in
-$[1/4,3/4]$, so each posterior density with respect to the preceding
-one is at most three. The cost for two draws is now at most
-$\epsilon/2$. Write $\nu_f$ for a posterior including the sign.
-The real likelihood factor $\chi_y$ of (39.3) satisfies
-\[
- |\chi_y(z)-1|\le C_\eta\alpha\sqrt{\log B}\,e^{\eta|z|^2},
- \qquad 1/\chi_y(x)\le C_\eta e^{\eta x^2}\quad(x\in\R)
-\]
-for small fixed $\eta$ by (39.4). These bounds include both
-endpoints, where $\chi_y=1$. Uniformity as $B$ is chosen follows
-from the fixed subcell depths at each resolution and critical
-scale covariance. In fact the limiting normalized variances
-at each relative depth are independent of $B$. For fixed $B$
-make the neighborhood small enough for the same upper bounds
-up to a factor two, then use Wick domination. The posterior
-$\nu_f$ has bounded density against the prior, uniformly over
-all the finite labels. Hence, for $x$ the principal signal,
-\[
- \sup_{y,f,u}\nu_f|\chi_y(x)-1|\le
-       C\alpha\sqrt{\log B}=:\eta_B.
-\]
-For $\eta_B<1/2$ the joint posterior $\nu_{f,y}$ satisfies
-\[
- \int\left|\frac{d\nu_{f,y}}{d\nu_f}-1\right|d\nu_f
- \le \frac{2\eta_B}{1-\eta_B}.
-\]
-Since $d_i\le2$, changing both draws increases the cost by at
-most $8\eta_B/(1-\eta_B)$, less than $\epsilon/4$ for large
-$B$. At either endpoint the change is exactly zero. This proves
-(38.10) with uniform slack. The same exponential bounds for
-the likelihood and its reciprocal prove (39.5). The finite
-trigonometric factor grows at most exponentially in the imaginary
-parts of its signals, which gives (39.6) by the first bound on
-$\chi_y$. First-mean continuity including the endpoints follows
-by domination. All strict bounds now hold up to $cN$ by the
-sequence criterion, with the chosen $B$ fixed.
-
-Finite-box log conditionals converge uniformly in the outcomes
-along a field-convergent sequence at either resolution, with gains
-converging. Indeed truncate the signals using (39.6) and clearance,
-then use compactness and continuity. The lower density bound on
-$q$ cells is $c^q$. In a first or second derivative in the gain,
-condition on all but the one or two differentiated sites.
-Clearance and the same moments for the derivatives give a bounded
-ratio to the undifferentiated density per term, hence a bound
-$C(1+q)^2$ on the second derivative of the log. Uniform convergence
-as the conditioning cubes exhaust follows from Lemma~\ref{lem:colored}.
-For successive radii $m,m+1$ use a difference quotient with step
-$e^{-cm/2}$ to bound the difference of first derivatives by
-$C(1+m)^6 e^{-cm/2}$. Thus the derivatives converge uniformly too.
-Setting all real coordinates to $+\infty$ removes that channel
-as in (39.7). The nonzero finite-channel gain derivative at
-$w_*$ chosen in (39.8) persists, giving the unique nearby gain.
-By Lemma~\ref{lem:colored} and the normalization following (38.8)
-the resulting conditionals are bounded in $\mathcal B_{\gamma_0}$
-for a common $\gamma_0>\gamma$. Freezing outside radius $m$
-costs $O(e^{-(\gamma_0-\gamma)m})$ in $\mathcal B_\gamma$.
-On a frozen cube charge its full volume to pass from uniform
-to norm convergence. This proves continuity at $P_*$ and
-hence uniform closeness as claimed. On the resulting fixed
-range $r\le cN$, the same finite-array and freezing arguments
-apply along any convergent subsequence. At bounded $r$ use
-continuity of finite spin laws by Gibbs uniqueness. This proves
-the remaining compactness and continuity assertions.
-
+Every monomial of $f$ contains an atom $a$ in $P'$, and
+$D_n(a)\le CD'$. Passing from the radii $R_j$ to $R_n$ therefore multiplies
+its weight by at most $\theta_n(a)\le Cm_n^6(D'/\rho_n)^3$. Multiply by
+\eqref{eq:coefficient} and replace $D'$ by $\rho_n$, using the stated
+monotonicity. In the even case the result is
+$Cm_n^6d_{\rho_n}/d_{\rho_j}=Cm_n^6(\alpha_n/\alpha_j)(\rho_j/\rho_n)^3$,
+and the odd case is the same with $A^{1/2}$ in place of $d$.
 \end{proof}
 
-\begin{lemma}[Actual input to the analytic step]\label{lem:actual}
-For $Br\le cN$ as above, the two admissible inputs have exact
-subdivision (37.4), the inverse and bounds (39.9)--(39.12) and
-the central ratio comparison in (39.20) at $h=1$, $I=\{0\}$.
-They satisfy \eqref{eq:hotstep}.
+The restriction to coefficients on $\partial P'$ is essential in part two.
+A coefficient that depends on spins far from $P'$ need not decrease.
+
+\subsection{Induction over the scales}
+\begin{lemma}\label{lem:scales}
+There are $A_0\ge1$ and $\lambda_0>0$ depending only on $K,L,S$ such that
+for $\lambda\le\lambda_0$ and every cell $P$ of every scale
+$1\le n\le n_*$
+\begin{align}
+ \trip{u_P^\pm}_n&\le A_0\lambda\,m_n^6\,g_n^\pm,&
+ \trip{u_P^\bullet}_n&\le A_0^3\lambda^2\,m_n^{18}\,\gamma_n^2,
+       \label{eq:usize}\\
+ \trip{\mathcal E_P^\pm}_n&\le CA_0^2\lambda^2\,m_n^{12}\,\alpha_n g_n^\pm,&
+ \trip{\mathcal E_P^\bullet}_n&\le CA_0^2\lambda^2\,m_n^{12}\,\gamma_n^2 .
+       \label{eq:esize}
+\end{align}
+Moreover $\trip{Y_P}_n\le CA_0\lambda m_n^6\alpha_n\le1/4$, and the parts
+of $Y_P$ satisfy \eqref{eq:usize} with an additional factor $C$.
 \end{lemma}
 \begin{proof}
-Fix the step of Theorem 39.2 at $P_*$ and write $Q$ for the
-actual input field law. Let $u,v$ be the two gains just obtained,
-$\ell_Q(B)$ the norm in fine units of the principal average
-of side $B$, and set
+We use induction on $n$. Suppose that \eqref{eq:usize} holds at the scales
+below $n$.
+
+\emph{The series $Y_P$.} The children contribute at most $C$ times the
+bounds in \eqref{eq:usize}, since $\trip\cdot_n\le\trip\cdot_{n-1}$ and
+neighbouring scales have comparable $m,\alpha,\gamma$. For $n\ge2$ there
+are at most $C\rho_n^2$ new atoms. Each has $D_{n-1}(a)=1$, hence
+$\theta_{n-1}(a)\le Cm_n^6\rho_n^{-3}$. Since $W(\rho_n)\ge c$ and
+$\rho_n^3A_{\rho_n}^{1/2}\ge c$, their contribution to
+$\trip{Y_P^\pm}_n$ is at most $C\lambda m_n^6g_n^\pm$. For $n=1$ there
+are at most seven atoms and the same bound is clear. New atoms are linear
+and do not contribute to $Y_P^\bullet$. This proves the assertions about
+$Y_P$ if $\lambda$ is small in terms of $A_0$.
+
+\emph{The series $\mathcal E_P$.} Every term has at least two factors from
+$Y_P$. An even term has two factors of size at most
+$CA_0\lambda m_n^6\alpha_n$. An odd term has an odd factor and one more
+factor. A term of $\mathcal E_P^\bullet$ contains a factor from
+$Y_P^\bullet$ and another factor, or two odd factors. The second case
+gives $CA_0^2\lambda^2m_n^{12}\gamma_n^2$. The first gives
+$CA_0^4\lambda^3m_n^{24}\alpha_n\gamma_n^2$, which is not larger if
+$\lambda$ is small in terms of $A_0$, because $m_n^{12}\alpha_n\le C$.
+Now \eqref{eq:esize} follows from \eqref{eq:majorant}.
+
+\emph{The series $u_P$.} We use \eqref{eq:recursion}. There are at most
+$C\rho_n^3$ atoms in $P$, so by Lemma~\ref{lem:outward}(1) the linear
+terms contribute at most $C\lambda m_n^6g_n^\pm$. There are at most
+$(\rho_n/\rho_j)^3$ cells $P'\subseteq P$ of scale $j$. By
+Lemma~\ref{lem:outward}(2) and \eqref{eq:esize} the errors contribute
+at most
 \[
-   \lambda=\frac{v\ell_Q(1)}{u\ell_Q(B)},\qquad
-   \lambda_0=B^\Delta,\qquad g=s_{t,r}-s_*.
+  C m_n^6g_n^\pm\,A_0^2\lambda^2\sum_{j\le n}m_j^{12}\alpha_j
+        \le C A_0^2\lambda^2\,m_n^6g_n^\pm .
 \]
-The factor $b_{Br}/b_r$ cancels from the coarse signals. In
-particular we do not use (37.3) with a hot Gaussian-test variance
-set equal to one. The measure identity (37.4) itself is exact
-on every mesh. For fixed large $B$, $\lambda/\lambda_0\to1$
-along $r\to\infty$, $r/N\to0$ by the preceding convergence and
-critical scaling. Thus by choosing $c$ small and the starting
-radius large we can impose throughout $Br\le cN$ all the
-smallness requirements on $B^3\|g\|_\gamma+|\lambda/\lambda_0-1|$
-in (39.29) and the local scalar equation there.
-
-Here are the bounds on the inverse used with the actual law.
-In (39.10) the matrix $W$ of subdivision averages has $O(B^2)$
-columns, a fixed number of rows and Hilbert--Schmidt norm at
-most $C/B$. All active cells are inside the trimmed coarse block.
-The matrix $(\lambda/\alpha)W$ has norm at most
-$CB^{\Delta-7/8}$ by the preceding choice. Each fine informative
-mean is $\alpha$ times the fine signal. Inserting the signed
-measure $(\delta_z-\theta N(0,16))/(1-\theta)$ removes its reset.
-The extra independent imaginary standard normal then cancels
-the remaining normal noise by circular averaging of an entire
-function. Thus (39.11) returns the true coarse likelihood at
-$\lambda$. For a finite label the Fourier corrections are
-$1+o(1)$ on each of finitely many frequencies and the reset
-correction in variation is $O(B^2\theta)$. This gives strict
-positivity at every real fine input.
-
-For joint outputs use (39.14) on a small complex disk relative
-to the actual multiplier. In the absolute measures, after fixing
-the reset choices, each resulting normal covariance is bounded
-by $16(\lambda/\alpha)^2 WW^{\mathsf t}$ at the real centre.
-The spin part of each mean is a subset of the nonnegative
-weights of one coarse signal. Its variance is at most that of
-the full signal by pair positivity, and Wick domination applies
-to every even moment. Thus for the fixed number of rows the sum
-of squares has a uniform exponential moment of small order.
-Choose the exponent in (39.14) less than one fourth of that order.
-Jensen's inequality and the total absolute mass $1+O(B^2\theta)$
-give a majorant $H(X_i)$ for the integral of the absolute inverse
-over fine noises, with $\|H\|_4\le C$. Cauchy's formula gives
-the difference estimate on a smaller disk. The one-block
-posterior second moment of $H/F_w$ is at most
-$\|H\|_4^2\|1/F_w\|_2/\int F_w\,d\mu_i$. This verifies (39.12).
-For the step identity we only need the joint inverse integrated
-against the actual fine noises.
-
-We now identify the analytic output. In a finite cube $D$ of coarse
-cells let $D_f$ be its fine cells. At a given fine exterior, the
-log likelihood change from the reference to the actual conditional
-law on $D_f$ differs from $\tau_i g$ by a function independent
-of site $i$, for every $i\in D_f$. This follows by comparing two
-values there, then switching one site at a time. Positivity and
-full support extend these ratios to every exterior by continuity.
-Applying (32.26)--(32.27) therefore makes $\Psi_D^g$ of (39.18)
-the full log change up to an exterior constant. In (39.19)
-condition first on that exterior. The weight outside $D$ is
-positive by the finite-label part of Lemma 39.1. Inside $D$
-the exponential changes the conditional law to the actual
-one times a positive exterior scalar.
-
-For a finite prescription in the actual fine exterior, integrate
-the fine noises inside $D_f$ at fixed spins. Each inverse now gives
-the true positive joint coarse likelihood. Compare two coarse
-prescriptions differing only at zero. Apply (32.17) in the
-middle annulus of radii $m/3,2m/3$ for $D$ of radius $m$,
-using the whole inner cube and the whole outer region as end
-variables. Round the faces to cell boundaries, so the annulus
-blocks have clearance. The common readings in the ends and the
-fine exterior prescription are separate positive weights.
-Inserting the exterior changes the central ratio by a factor
-$\exp(O(e^{-cm}))$, uniformly in the exterior. For the full
-exterior take longer finite prescriptions. At fixed $D$ the fine
-conditional densities converge uniformly by the finite switching
-formula and continuity, since finite conditionals are averages
-over extensions. The product of absolute inverses is integrable
-against the product fine reference by (39.14), and the denominator
-before passage to the limit is at least $c^{|D|}$ by clearance
-and (39.5). Thus the comparison persists. Integrating it in the
-reference exterior with the positive scalar and exterior weight
-preserves it. This proves the needed case $h=1$, $I=\{0\}$
-of (39.20) for this $Q$, with the same bound for the unperturbed
-input. The actual central conditional ratio is reached as
-$m\to\infty$ by Proposition 38.3.
-
-Finally the analytic evaluation of these very integrals in
-Sections 39.2.2--39.2.4 is entirely at $P_*$. Its only new
-arguments are the function $g$ and number $\lambda$.
-Indeed, fix $D$ and the exterior cutoff in (39.19). Its
-underlying fine law, the exterior factor, the reference multiplier
-and the input reference averages of (39.18) are all fixed.
-The dependence of the numerator on $Q$ is exhausted by
-$\exp\Psi_D^g$ and the argument $\lambda$ of each coarse inverse.
-The denominator uses neither change. Thus the integrals to be
-evaluated are identical functions of these two variables even
-for two models giving the same pair $(g,\lambda)$. The
-coefficient expansions and limits in that proof are operations
-on these functions on the same ball, independent of which model
-gave the pair. In particular (39.22) uses one inverse per
-distinct marked cell under the reference posterior, (39.26) is bounded by
-$C(B^3\|g\|_\gamma+|\lambda/\lambda_0-1|)$ by taking the
-infimum over decompositions, and (39.27) permits the exterior
-exhaustion first and $D$ second. The division in (39.19)
-subtracts the reference log ratio, which is added back in
-(39.28). Thus the normalized output equals the true log
-conditional at the chosen $v$. Its equation at $w_*$ holds,
-so uniqueness of the scalar solution at the end of Theorem 39.2
-identifies the multiplier with $\lambda_{\rm ch}(s_{t,r})$.
-This proves \eqref{eq:hotstep}.
-
+For $u_P^\bullet$ there are no linear terms, and the errors contribute at
+most
+\[
+  Cm_n^6A_0^2\lambda^2\sum_{j\le n}m_j^{12}\frac{\alpha_n}{\alpha_j}
+            \gamma_j^2
+  \le CA_0^2\lambda^2m_n^6\gamma_n^2
+      \sum_{j\le n}m_j^{12}\Bigl(\frac{\rho_j}{\rho_n}\Bigr)^{2.49}
+  \le CA_0^2\lambda^2m_n^{18}\gamma_n^2
+\]
+by \eqref{eq:numerics} and $m_j\le m_n(1+n-j)$. Take $A_0$ at least twice
+the largest constant $C$ obtained here and then $\lambda_0$ small. This
+gives \eqref{eq:usize} at scale $n$. The errors at scale $n$ are formed from
+the series $u$ at scale $n-1$, so the induction is not circular.
 \end{proof}
 
-\subsection{Temperature dependence at the starting resolution}
-\begin{lemma}[Fixed initial mesh]\label{lem:start}
-For each fixed sufficiently large integer $r$ the chart admits
-an analytic continuation in $t$ from the right of zero in
-$\mathcal B_\gamma$. In particular the change is $O_r(t)$.
+\subsection{The sum of absolute values}
+Fix $\lambda\le\lambda_0$. Let $V$ be the sum of
+(variable)$\cdot$(observable) over all atoms and let
+\[
+  F(w,h)=\frac{\mu(e^V)}{\mu(e^V)|_{h=0}} .
+\]
+Differentiating first in $h$ and then in $w$ gives
+\begin{equation}\label{eq:generating}
+  F=\sum_{\ell,k\ge0}\frac1{\ell!\,k!}\sum_{x_1,\ldots,x_\ell}
+     \sum_{e_1,\ldots,e_k}\prod_ih_{x_i}\prod_lw_{e_l}\;
+     \kappa_s(\sigma_{x_1}\cdots\sigma_{x_\ell};B_{e_1};\ldots;B_{e_k}).
+\end{equation}
+
+\begin{lemma}\label{lem:top}
+Let $T=\sum_Pu_P+\overline V_{\Gamma}$, where $P$ runs over the cells of
+scale $n_*$ that contain atoms and $V_\Gamma$ is the part of $V$ from
+the atoms lying entirely in $\Gamma_{n_*}$. Let $T_0=T|_{h=0}$. Then
+\begin{equation}\label{eq:quotient}
+  F=e^{\mathsf C}\,\frac{\mu(e^T)}{\mu(e^{T_0})},\qquad
+  \mathsf C=\sum_{P'}\mu(\mathcal E_{P'}^\bullet),
+\end{equation}
+where $P'$ runs over the cells of all scales $1,\ldots,n_*$. Moreover
+$\trip T_{n_*}\le1/4$, $\trip{\mathsf C}_{n_*}\le C$ and
+$\trip F_{n_*}\le C$ if $\lambda_0$ is small, uniformly in $r$, $s$ and
+the shift.
 \end{lemma}
 \begin{proof}
-Fix the microscopic side $r$ and let $u_{\rm abs}$ denote
-the gain multiplying the unscaled lattice averages. At the
-critical mesh chart it equals $u b_r/\ell_Q(1)$ with $Q$ now
-the critical mesh law. In particular its scalar derivative at
-$w_*$ is nonzero by the fixed linear conversion there. We will
-solve for the new absolute gain directly.
+Given the spins on $\Gamma_{n_*}$ the cells are independent, so
+$\mu(e^V)=\exp(\sum_Pc_P+\mu(V_\Gamma))\,\mu(e^T)$. By
+\eqref{eq:constants} the exponent is the sum of the linear terms and of all
+$\mu(\mathcal E_{P'})$. The linear terms in $h$ and all terms of odd
+degree in $h$ vanish by spin reversal. The terms of degree zero in $h$ are
+the same in the numerator and the denominator of $F$. What remains is
+$\mathsf C$.
 
-Take a finite region $A$ of cells and change all positively oriented
-bonds starting in these cells, and all gains there. Write $z$ for
-the gain increment. For each cell $i\in A$ insert the factor
+At most $C$ cells of scale $n_*$ contain atoms, and $m_{n_*}=1$. There are
+at most $Cr^2$ atoms in $\Gamma_{n_*}$, each of weight at most
+$C\lambda r^{-3}$. Lemma~\ref{lem:scales} thus gives
+$\trip T_{n_*}\le C\lambda\le1/4$. At most $C(r/\rho_j)^3$ cells of scale
+$j$ contain atoms. By \eqref{eq:esize} and \eqref{eq:numerics}
 \[
-  1+R_i(t,z)=\exp\Big(-t\sum_{e:\,e^-\in i} B_e\Big)
-     \frac{F_{w_i}(u_{\rm abs}+z)}{F_{w_i}(u_{\rm abs})}
+  \trip{\mathsf C}_{n_*}\le C\sum_j\Bigl(\frac r{\rho_j}\Bigr)^3
+       m_j^{12}\gamma_j^2
+   \le C\sum_jm_j^{12}\Bigl(\frac{\rho_j}{\rho_{n_*}}\Bigr)^{3-p_+}\le C .
 \]
-in the reference experiment, where the arguments denote the
-absolute gains on the same spins. Its difference from one is
-at most $C_r(|t|+|z|)$ for small complex parameters uniformly in
-the outcomes. Indeed bounded signals, the positive finite-label
-floor and the reset term $t_y\le C_B e^{-15y^2/32}$ in (39.3)
-give a common complex upper bound on a disk and a positive
-real lower bound. The initial support is the cell and its
-three forward neighbors.
-
-For prescriptions $w,w'$ on a box containing $A$ and differing
-only at zero, the change of the log of their density ratio is
-\[
-  \log \mathbb E_0\left[\prod_{i\in A}(1+R_i(t,z))\mid w\right]
- -\log \mathbb E_0\left[\prod_{i\in A}(1+R_i(t,z))\mid w'\right].
-\]
-Here the conditional expectations use the critical mesh. For real
-parameters the partition normalization of the changed spin law
-cancels exactly. In this formula first let the reading box exhaust
-the lattice at fixed $A$. Lemma~\ref{lem:colored} gives the limiting
-reference posteriors on finite sets of blocks. The tree draws
-for the finitely many whole cells still have their ordinary
-conditional law given the hidden blocks, since the readings use
-only those blocks. Their summable weights give convergence by
-truncating the trees. For real parameters the expectations are
-bounded below by a positive constant depending on $A,r$.
-
-Here are the details justifying a common analytic disk even as
-$A$ grows. Write $u=C_r(|t|+|z|)$ and
-$T_i=\{i,i+e_1,i+e_2,i+e_3\}$. After expanding
-$\prod_{i\in A}(1+R_i)$, a subset $I\subset A$ needs the spins
-in $T=\bigcup_{i\in I}T_i$. Given the hidden blocks, draw
-the whole cells at $k\in T$ in lexicographic order using
-Lemma~\ref{lem:spatial}. Use just one draw even at a shared
-cell. For fixed tree shapes $(\tau_k)$ the integrated product,
-including shape probabilities, is bounded by
-\[
-         u^{|I|}\prod_{k\in T}\xi^{q(\tau_k)}
-\]
-and depends only on the hidden variables on
-$\bigcup_{k\in T}S(\tau_k)$ and on the prescribed readings in
-$I$. This uses the sup bound before the draws, so it does not
-require any independence among the spins inside $T$.
-
-For a direct application of Lemma 38.2 give every $i$ a label
-decorated at each of its four cells by a tree or a blank. For a
-family of such labels assign weight zero for a repeated original
-$i$, or unless the first selected $i$ using each $k$ supplies
-the tree there and all later ones give blanks. For consistent
-families use the integrated product just specified. Set
-\[
- S_e=T_i\cup\bigcup_{k\ {\rm assigned\ to}\ i} S(\tau_k),
- \qquad
- d_e=u\prod_{k\ {\rm assigned\ to}\ i}\xi^{q(\tau_k)}.
-\]
-These supports are connected. Inconsistent choices can be
-detected within an intersecting component. Distinct components
-use disjoint whole-cell draws and no cell of one occurs among
-the earlier pins needed by the other. Thus even the ordered
-tree integrals factor between these components as functions
-of disjoint hidden coordinates.
-
-For fixed $i$ the sum of $e^{8b|S_e|}d_e$ over its decorations
-is bounded by
-\[
-      u e^{32b}\left(1+\sum_\tau
-           e^{8b|S(\tau)|}\xi^{q(\tau)}\right)^4\le C u
-\]
-by (32.5). For $j\in S_e$, $|S_e|\ge|j-i|_\infty$. Hence
-\[
- \sup_j\sum_{e:\,j\in S_e}e^{6b|S_e|}d_e
-       \le C u \sum_{i\in\Z^3} e^{-2b|i|_\infty}\le b/4
-\]
-on a disk depending on $r$ alone. The estimates of
-Lemma~\ref{lem:colored} apply in the posterior product integral
-together with these labels. Indeed multiply the last sup bound
-for each family of tree integrals by the first norm of the
-product of the hidden labels, bounded there by the product of
-their majorants. The product integration preserves factorization
-of disjoint components. Thus \eqref{eq:ourC} holds with total
-rooted sum at most $b/2$.
-
-For precision about limits, truncate tree sizes first at fixed
-$A$. Use a hidden box containing their supports with arbitrary
-hidden exterior, and prescribe the critical readings throughout
-the box. Each posterior expectation of the marked product is the
-ratio of the expanded integral with all marks allowed to its
-unmarked integral. The factors $e^{c_i}$ and one-site marginal
-densities cancel. In the log of this ratio all terms free of
-marks cancel. Each remaining connected family meets $A$, so
-\eqref{eq:ourCprime} gives absolute convergence at cost $O(|A|)$.
-Let the hidden box exhaust. On fixed terms there is eventual
-equality and the boundary tail decays exponentially. The posterior
-convergence of Lemma~\ref{lem:colored} identifies the result on
-exponentiation with the reading limit above, first for truncated
-trees. Now remove the truncation. The summable shape bound works
-in the finite sum over $I\subset A$ and \eqref{eq:ourCprime}
-works for the log. Equivalently the latter series is the absolutely
-convergent series over all labels, restricted to the allowed
-decorations before taking this limit. It is zero at $(0,0)$
-and gives the real log for small real changes by continuity.
-
-Finally subtract at $w,w'$ differing only at zero, choosing
-the new central value in $w'$ fixed. Dependence on readings is
-confined to the declared supports, so each surviving term has
-a mark and contains zero in its union. Terms affected by enlarging
-$A$ beyond a cube of radius $m$ must also reach distance $m$.
-Thus the norm with exponent $2b$ of the change is bounded by
-$C e^{-2bm}$, by \eqref{eq:ourCprime}. All finite integrals are
-continuous in the outputs and analytic in the two parameters.
-The common majorants on a smaller closed disk yield an analytic
-limit in connected norm. Polynomial approximation or Cauchy's
-integral formula on that disk bounds the change from the origin
-by $C'_r(|t|+|z|)$.
-
-We identify the limit for real $t\ge0$ and $z$ close to zero.
-In the homogeneous changed law the relative gain is close to the
-critical mesh gain by continuity of the one-cell variance at
-\emph{fixed} $r$. Hence the established screening estimate
-(32.17) of Lemma~\ref{lem:ends} holds for this law. Take $A$ containing a cell cube of
-radius $m$ about zero and its one-cell enlargement. The two models,
-changed on $A$ or changed everywhere, have identical couplings on
-every bond incident to the cube, and identical channels inside.
-Given the spins of the outer vertex boundary of the cube, the
-interior laws thus agree exactly by nearest-neighbor conditioning.
-The prescribed exterior readings depend only on exterior spins
-and their independent noises.
-
-In the homogeneous changed law apply (32.17) across the middle
-annulus of the cube to a specified boundary assignment and each
-central likelihood, keeping the other readings in the cube as
-common weights. The ratio at the centre for every such assignment
-is within a factor $\exp(O(e^{-cm}))$ of the unpinned ratio in
-that cube. Indeed if $L_w(\zeta)$ denotes the conditional probability
-density on the cube given boundary assignment $\zeta$ and
-$L_w$ its homogeneous marginal, Lemma~\ref{lem:ends} gives
-\[
- e^{-\delta_m}\frac{L_w}{L_{w'}}
- \le\frac{L_w(\zeta)}{L_{w'}(\zeta)}
- \le e^{\delta_m}\frac{L_w}{L_{w'}},
-       \qquad \delta_m=C e^{-cm},
-\]
-by using the indicator of $\zeta$ on the outer end. Multiply by
-$L_{w'}(\zeta)$ and integrate over the changed exterior law with
-its exterior likelihood. The same comparison then holds for the
-model changed on $A$ at every reading box containing $A$. Take
-the reading limit first at fixed $A$, as in the expansion, and
-then exhaust by $A$ with $m\to\infty$. Lemma~\ref{lem:colored} for the
-homogeneous law shows that the expansion gives exactly the
-change to its true conditional log ratio. This identification
-uses no translation symmetry of any finitely changed law.
-
-The limiting change vanishes at $(0,0)$ and is analytic there
-by the common disk and (38.7). Normalize using (39.28) with the
-critical mesh conditional as reference. The scalar implicit
-function theorem gives $z=O_r(t)$, and the normalized log change
-is $O_r(t)$ in $\mathcal B_\gamma$. The corresponding relative
-gain is nearby by continuity of the fixed-mesh principal variance,
-so uniqueness identifies it with the chart gain. This proves the
-fixed-mesh bound.
+The quotient in \eqref{eq:quotient} is majorized by $e^x/(2-e^x)$ at
+$x=\trip T_{n_*}$.
 \end{proof}
 
-\begin{proof}[Proof of Proposition~\ref{prop:chart}]
-Apply Lemma~\ref{lem:adm} to the individual resolutions,
-Lemma~\ref{lem:actual} to each consecutive pair and
-Lemma~\ref{lem:start} at the initial resolution. The step map
-is the single analytic map constructed at $P_*$, independent of
-the actual input. The cell symmetries follow by equivariance
-as stated.
+\begin{proof}[Proof of Proposition~\ref{prop:sums}(1)]
+Put $\theta(a)=\prod_{n=1}^{n_*}\theta_n(a)$. A monomial of
+\eqref{eq:generating} with multiplicities $n_x,m_e$ corresponds to
+$\ell!\,k!/(\prod n_x!\prod m_e!)$ ordered lists. Hence
+Lemma~\ref{lem:top} gives, for every shift,
+\begin{equation}\label{eq:weighted}
+ (\lambda b_rr^{-3})^\ell\Bigl(\frac\lambda{W(r)}\Bigr)^k
+ \sum_{x_1,\ldots,x_\ell}\sum_{e_1,\ldots,e_k}
+ \bigl|\kappa_s(\sigma_{x_1}\cdots\sigma_{x_\ell};B_{e_1};\ldots;B_{e_k})
+ \bigr|\prod_i\theta(x_i)\prod_l\theta(e_l)\le C\,\ell!\,k! .
+\end{equation}
+Let the shift be uniformly distributed. For an atom $a$ and $y>0$ we have
+$\Pr(D_n(a)<y)\le12y/\rho_n$. For $y\le1$ the probability is zero and for
+$y>1$ count the excluded residues of each coordinate. Therefore
+\[
+  \mathbb E\log\frac1{\theta_n(a)}
+   =3\int_0^\infty\Pr\Bigl(D_n(a)<\frac{\rho_ne^{-u}}{m_n^2}\Bigr)du
+   \le\frac{36}{m_n^2},\qquad
+  \mathbb E\log\frac1{\theta(a)}\le60 .
+\]
+By Jensen's inequality the expectation of the product of the weights in
+\eqref{eq:weighted} is at least $e^{-60(\ell+k)}$ for every list,
+whatever the relative position of its entries. Average
+\eqref{eq:weighted} over the shift. Since $|f_i|$ is bounded, expanding
+$G$ proves \eqref{eq:star}.
 \end{proof}
 
-\section{The fastest even perturbation}\label{sec:linear}
-The transfer of a single observation and the derivative of the
-conditional law are different operators. The former transports
-one marked observable. For the latter, there is a perturbation at
-every translated site. This accounts for a factor of volume, but
-there is also a possible kernel of the map to physical fields. We
-exclude rapid growth in that kernel.
+\subsection{A marked cell}
+We now take $s=0$. Fix a scale $\nu$ and a cell $P$ of scale $\nu$, and let
+$P=Q_\nu\subset Q_{\nu+1}\subset\cdots\subset Q_{n_*}$ be the cells that
+contain it. Put $\delta_j=\rho_\nu/\rho_j$. For a series $f$ let $f^{[0]}$,
+$f^{[1]}$ and $f^{[2]}$ be the sums of its monomials with exactly zero,
+exactly one and at least two atoms in $P$, counted with multiplicity.
 
-Use the observation chart of \cite[Sections 37--40]{huang}, version 2.
-Choose a sufficiently large step $B=8^l$. Denote the critical
-conditional log density by $s_*$, its observation law by $\pi$,
-the connected norm space by $\mathcal B$, the step by $T$, the
-multiplier by $\lambda_{\rm ch}$ and the critical observation
-operator by $U$. Put $\lambda_0=B^\Delta$.
-Use the closed space of log perturbations invariant under spin
-reversal and the cube group about the centre of cell zero.
-The reference outcome fixing the gain imposes one scalar equation,
-irrespective of its location. If necessary average the output of $T$
-over the cell symmetries. This preserves every actual output to be
-used below and leaves the derivative on our space unchanged, as
-shown below. Write $L=DT(s_*)$ on this space, complexified.
+\begin{lemma}\label{lem:marked}
+There are constants $A_1,A_2,B_1,B_2$ and $0<\lambda_1\le\lambda_0$ depending only on
+$K,L$ such that for $\lambda\le\lambda_1$ and $\nu\le j\le n_*$
+\begin{align*}
+ \trip{u_{Q_j}^{\pm,[1]}}_j&\le A_1\lambda\,m_j^6\delta_j^3g_j^\pm,&
+ \trip{u_{Q_j}^{\pm,[2]}}_j&\le
+     A_2\lambda^2m_\nu^{12}\alpha_\nu\;m_j^6\delta_j^3g_j^\pm,\\
+ \trip{u_{Q_j}^{\bullet,[1]}}_j&\le B_1\lambda^2m_j^{18}\delta_j^3\gamma_j^2,&
+ \trip{u_{Q_j}^{\bullet,[2]}}_j&\le
+     B_2\lambda^2m_\nu^{30}\delta_j^3\gamma_j^2
+                  \bigl(\alpha_\nu+\delta_j^{2.4}\bigr).
+\end{align*}
+\end{lemma}
+\begin{proof}
+Atoms in $P$ occur only in cells contained in $P$ and in the cells
+$Q_i$. For $i>\nu$ a new atom of $Q_i$ lies in
+$\Gamma_{i-1}\subset\Gamma_\nu$ and is not in $P$, so the marked parts of
+$Y_{Q_i}$ are those of $u_{Q_{i-1}}$. Every monomial of
+$\mathcal E_{P'}$ with $P'\subseteq P$ contains at least two atoms in $P$.
+Hence \eqref{eq:recursion} gives
+\begin{align}
+ u_{Q_j}^{[1]}&=\sum_{a\ {\rm in}\ P}({\rm variable})\,
+      \mu(\overline O_a\mid\xi)
+   +\sum_{\nu<i\le j}\mu(\overline{\mathcal E}{}_{Q_i}^{[1]}\mid\xi),
+      \label{eq:one}\\
+ u_{Q_j}^{[2]}&=\sum_{P'\subseteq P}\mu(\overline{\mathcal E}_{P'}\mid\xi)
+   +\sum_{\nu<i\le j}\mu(\overline{\mathcal E}{}_{Q_i}^{[2]}\mid\xi).
+      \label{eq:two}
+\end{align}
+Each error is formed at its own scale, and then this error is predicted
+as a whole from its own cell to the exterior of $Q_j$. Since $Q_i$ carries
+$\mathcal E_{Q_i}^{[1]}$ and $\mathcal E_{Q_i}^{[2]}$,
+Lemma~\ref{lem:outward}(2) applies and contributes the factor
+\begin{equation}\label{eq:factor}
+  C\,m_j^6\,\frac{g_j^\pm}{g_i^\pm}\,\frac{\delta_j^3}{\delta_i^3} .
+\end{equation}
+The right sides use only the series $u_{Q_{i-1}}$ with $i-1<j$, and we use
+induction on $j$. The constants are chosen in the order
+$A_1,A_2,B_1,B_2$, and $\lambda$ last. The constants $C$ below may depend
+on $A_0$ and on constants chosen before. We
+use Lemma~\ref{lem:scales} for unmarked factors, and we use that a product
+of total parity $\pm$ with at least two factors has the product of its
+sizes $g_i$ at most $C\alpha_ig_i^\pm$.
 
-\begin{proposition}\label{prop:fast}
-The spectral radius of $L$ is $\Lambda=B^{3-E}$. Its only spectral
-point of modulus at least $\Lambda$ is $\Lambda$ itself and this
-eigenvalue is algebraically simple.
+\emph{First bound.} There are at most $C\rho_\nu^3$ atoms in $P$. By
+Lemma~\ref{lem:outward}(1) the linear terms are at most
+$C\lambda m_j^6\delta_j^3g_j^\pm$ with $C$ independent of $A_1$. A term of
+$\mathcal E_{Q_i}^{[1]}$ has one factor marked once and another factor, so
+$\trip{\mathcal E_{Q_i}^{\pm,[1]}}_i\le
+ CA_1\lambda^2m_i^{12}\delta_i^3\alpha_ig_i^\pm$. After \eqref{eq:factor}
+the sum over $i$ is at most
+$CA_1\lambda^2m_j^6\delta_j^3g_j^\pm\sum_im_i^{12}\alpha_i$, and the last
+sum is bounded.
+
+\emph{Second bound.} There are at most $(\rho_\nu/\rho_i)^3$ cells
+$P'\subseteq P$ of scale $i$. By Lemma~\ref{lem:outward}(2) and
+\eqref{eq:esize} the first sum in \eqref{eq:two} is at most
+\[
+ C\lambda^2m_j^6\delta_j^3g_j^\pm\sum_{i\le\nu}m_i^{12}\alpha_i
+   \le C\lambda^2m_\nu^{12}\alpha_\nu\,m_j^6\delta_j^3g_j^\pm .
+\]
+A term of $\mathcal E_{Q_i}^{[2]}$ contains two factors marked once, or a
+factor marked at least twice and another factor. In the first case the
+bound after \eqref{eq:factor} is
+$C\lambda^2m_j^6\delta_j^3g_j^\pm\,m_i^{12}\delta_i^3\alpha_i$. Here
+$\delta_i^3\alpha_i=\alpha_\nu d_{\rho_i}/d_{\rho_\nu}\le
+C\alpha_\nu\delta_i^{0.99}$ by \eqref{eq:growth}, so the sum over $i>\nu$ is
+at most $C\lambda^2m_\nu^{12}\alpha_\nu\,m_j^6\delta_j^3g_j^\pm$. The second
+case contributes at most $C\lambda\sum_im_i^{12}\alpha_i\le C\lambda$ times
+the asserted bound.
+
+\emph{Third bound.} A term of $\mathcal E_{Q_i}^{\bullet,[1]}$ contains
+exactly one marked factor, and it contains a factor of type $\bullet$ or
+two odd factors. If the marked factor is not of type $\bullet$, the
+product is of one of the forms $u^{-,[1]}u^-$, $u^{+,[1]}u^\bullet$ and
+$u^{+,[1]}u^-u^-$, possibly with further factors. Since
+$m_i^q\alpha_i\le C_q$,
+\begin{equation}\label{eq:bulletone}
+ \trip{\mathcal E_{Q_i}^{\bullet,[1]}}_i\le
+   C\lambda^2m_i^{12}\delta_i^3\gamma_i^2
+   +C\lambda m_i^6\alpha_i\,\trip{u_{Q_{i-1}}^{\bullet,[1]}}_{i-1}.
+\end{equation}
+Apply \eqref{eq:factor} with the upper sign. By \eqref{eq:numerics} we have
+$(\alpha_j/\alpha_i)\gamma_i^2\le C(\rho_i/\rho_j)^{2.49}\gamma_j^2$, and
+$m_i\le m_j(1+j-i)$. The first term of \eqref{eq:bulletone} sums to at most
+$C\lambda^2m_j^{18}\delta_j^3\gamma_j^2$ and the second to at most
+$C\lambda$ times the asserted bound.
+
+\emph{Fourth bound.} By \eqref{eq:esize}, Lemma~\ref{lem:outward}(2) and
+\eqref{eq:numerics}, used first from $i$ to $\nu$ and then from $\nu$ to
+$j$, the first sum in \eqref{eq:two} is at most
+\[
+  C\lambda^2m_j^6\delta_j^3\alpha_j\sum_{i\le\nu}m_i^{12}
+       \frac{\gamma_i^2}{\alpha_i}
+  \le C\lambda^2m_\nu^{18}\delta_j^3\alpha_j\frac{\gamma_\nu^2}{\alpha_\nu}
+  \le C\lambda^2m_\nu^{18}\delta_j^3\gamma_j^2\,\delta_j^{2.49}.
+\]
+A term of $\mathcal E_{Q_i}^{\bullet,[2]}$ has a factor marked at least
+twice or two factors marked once. If no factor marked at least twice is of
+type $\bullet$, the possible products are
+\[
+\begin{gathered}
+  u^{+,[2]}u^\bullet,\qquad u^{+,[2]}u^-u^-,\qquad u^{-,[2]}u^-,\qquad
+  u^{\bullet,[1]}u^{[1]},\\
+  u^{-,[1]}u^{-,[1]},\qquad u^{+,[1]}u^{-,[1]}u^-,\qquad
+  u^{+,[1]}u^{+,[1]}u^\bullet,\qquad u^{+,[1]}u^{+,[1]}u^-u^- ,
+\end{gathered}
+\]
+possibly with further factors. The first three bounds and
+$m_i^q\alpha_i\le C_q$ give
+\begin{equation}\label{eq:bullettwo}
+ \trip{\mathcal E_{Q_i}^{\bullet,[2]}}_i\le
+   C\lambda^2m_\nu^{24}\delta_i^3\gamma_i^2(\alpha_\nu+\delta_i^3)
+   +C\lambda m_i^6\alpha_i\,\trip{u_{Q_{i-1}}^{\bullet,[2]}}_{i-1}.
+\end{equation}
+After \eqref{eq:factor} the first term sums to at most
+\[
+ C\lambda^2m_\nu^{30}\delta_j^3\gamma_j^2\sum_{\nu<i\le j}
+   \Bigl(\frac{\rho_i}{\rho_j}\Bigr)^{2.49}
+        \bigl(\alpha_\nu+\delta_i^{2.4}\bigr)
+  \le C\lambda^2m_\nu^{30}\delta_j^3\gamma_j^2
+        \bigl(\alpha_\nu+\delta_j^{2.4}\bigr),
+\]
+because $\delta_i^{2.4}=\delta_j^{2.4}(\rho_j/\rho_i)^{2.4}$ and
+$2.4<2.49$. The second term contributes at most $C\lambda$ times the
+asserted bound, since $m_j^6m_i^6\alpha_i\le m_i^{12}\alpha_i\le C$.
+\end{proof}
+
+\begin{lemma}\label{lem:markedtop}
+For $\lambda\le\lambda_1$ the constant in \eqref{eq:quotient} satisfies
+\[
+  \trip{\mathsf C^{[1]}}_{n_*}\le C\delta_{n_*}^3,\qquad
+  \trip{\mathsf C^{[2]}}_{n_*}\le
+      Cm_\nu^{30}\delta_{n_*}^3\bigl(\alpha_\nu+\delta_{n_*}^{3-p_+}\bigr),
+\]
+and
+$\trip{F^{[2]}}_{n_*}\le
+      Cm_\nu^{30}\delta_{n_*}^3\bigl(\alpha_\nu+\delta_{n_*}^{3-p_+}\bigr)$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:numerics} we have
+$\delta_i^3\gamma_i^2\le C\delta_{n_*}^3(\rho_i/\rho_{n_*})^{3-p_+}$, where
+$3/2<3-p_+<2$. Only the cells $Q_i$ with $i>\nu$ contribute to
+$\mathsf C^{[1]}$, and by \eqref{eq:bulletone} and the third bound of
+Lemma~\ref{lem:marked} the sum is at most
+$C\sum_im_i^{18}\delta_i^3\gamma_i^2\le C\delta_{n_*}^3$. The cells contained
+in $P$ contribute to $\mathsf C^{[2]}$ at most
+\[
+  C\sum_{i\le\nu}\Bigl(\frac{\rho_\nu}{\rho_i}\Bigr)^3m_i^{12}\gamma_i^2
+   \le Cm_\nu^{12}\gamma_\nu^2
+   \le Cm_\nu^{12}\delta_{n_*}^3\,\delta_{n_*}^{3-p_+}.
+\]
+By \eqref{eq:bullettwo} and the fourth bound of Lemma~\ref{lem:marked} the
+cells $Q_i$ contribute at most
+\[
+  Cm_\nu^{30}\delta_{n_*}^3\sum_{i>\nu}
+    \Bigl(\frac{\rho_i}{\rho_{n_*}}\Bigr)^{3-p_+}
+      \bigl(\alpha_\nu+\delta_i^{2.4}\bigr)
+   \le Cm_\nu^{30}\delta_{n_*}^3
+          \bigl(\alpha_\nu+\delta_{n_*}^{3-p_+}\bigr),
+\]
+because $3-p_+<2.4$. The atoms in $\Gamma_{n_*}$ are not in $P$. Hence
+$T^{[l]}=u_{Q_{n_*}}^{[l]}$ for $l=1,2$, and Lemma~\ref{lem:marked}
+gives $\trip{T^{[1]}}_{n_*}\le C\delta_{n_*}^3$ and
+$\trip{T^{[2]}}_{n_*}\le Cm_\nu^{12}\alpha_\nu\delta_{n_*}^3$. The same
+bounds hold for $T_0$. A product in the expansion of \eqref{eq:quotient}
+with at least two atoms in $P$ contains a factor marked at least twice or
+two factors marked once. The majorant $e^ye^x/(2-e^x)$ has bounded
+derivatives for $y=\trip{\mathsf C}_{n_*}\le C$ and
+$x=\trip T_{n_*}\le1/4$. Since $\delta_{n_*}^6\le\delta_{n_*}^3\delta_{n_*}^{3-p_+}$,
+the last assertion follows.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sums}(2)]
+Fix $\lambda\le\lambda_1$. For $\eta$ above a fixed number the claim
+follows from \eqref{eq:weighted} as in part one. For smaller $\eta$ and
+$r\ge1/\eta$ let $\nu$ be the first scale with $\rho_\nu\ge12\eta r$. Then
+$\nu\le n_*$, $\delta_{n_*}\le C\eta$ and $m_\nu\le C\log(2/\eta)$. For a
+given shift let $\mathcal T$ be the set of lists
+$(x_1,\ldots,x_\ell;e_1,\ldots,e_k)$ with two entries in a common cell
+of scale $\nu$. At most $C\delta_{n_*}^{-3}$ cells of scale $\nu$ contain
+atoms. Sum the last bound of Lemma~\ref{lem:markedtop} over these cells.
+As in \eqref{eq:weighted} this gives, for every shift,
+\begin{equation}\label{eq:markedsum}
+ \frac{(b_rr^{-3})^\ell}{W(r)^k}\sum_{\mathcal T}
+ \bigl|\kappa_0(\sigma_{x_1}\cdots\sigma_{x_\ell};B_{e_1};\ldots;B_{e_k})
+ \bigr|\prod_i\theta(x_i)\prod_l\theta(e_l)
+ \le C_{\ell,k}\,m_\nu^{30}\bigl(\alpha_\nu+\delta_{n_*}^{3-p_+}\bigr).
+\end{equation}
+Consider a list with two positions at distance at most $\eta r$, and
+choose sites $y,y'$ of these positions with $|y-y'|_\infty\le\eta r$. For
+a uniformly distributed shift, the probability that a plane of
+$\Gamma_\nu$ meets one of the coordinate intervals between $y$ and $y'$ is at
+most $3(\eta r+1)/\rho_\nu\le1/2$. Otherwise $y$ and $y'$ are in the
+same cell. Thus the list belongs to $\mathcal T$ with probability at
+least $1/2$. The sum of the numbers $\log(1/\theta)$ over the entries of the
+list is nonnegative with mean at most $60(\ell+k)$, so its conditional
+mean on this event is at most $120(\ell+k)$. By Jensen's inequality the
+expectation of the product of the weights on this event is at least
+$\frac12e^{-120(\ell+k)}$. Average \eqref{eq:markedsum} over the shift. The
+sum in \eqref{eq:collision} is at most
+\[
+  C_{\ell,k}\bigl(\log(2/\eta)\bigr)^{30}
+        \bigl(\eta^{0.28}+\eta^{3-p_+}\bigr),
+\]
+which tends to zero as $\eta\downarrow0$.
+\end{proof}
+
+\section{The temperature derivative at criticality}\label{sec:derivative}
+
+Let $v\in V_E$ be the unit $O(3)$-invariant primary vector of
+Theorem~\ref{thm:simple-E}, with the sign for which its coupling to a
+pair of spins is positive. For $y\in\mathbb R^3$ and $\varepsilon>0$ let
+$v_{y,\varepsilon}$ be the corresponding variable on the germ of the
+sphere of radius $\varepsilon$ about $y$, transported from the unit sphere
+with unchanged second norm. It is bounded, uniformly in $y$ and
+$\varepsilon$, by \cite[(35.10)]{huang}. Let
+\[
+           \mathcal V(y)=A_v(y),\qquad
+           \mathcal V(y)\ \hbox{is represented by}\
+                   \varepsilon^{-E}v_{y,\varepsilon},
+\]
+be the local field of $v$. Its correlations with spins at distinct
+points do not depend on the chosen radii and are real analytic
+\cite[Theorem 36.1]{huang}. Since $v$ is $O(3)$-invariant, they are
+invariant under all Euclidean motions of the points.
+
+We show that $\mathcal V$ is the thermal perturbation. In units of
+$W(r)$ the derivatives in the temperature at $\beta_c$ of all
+moments of the field converge to integrals of correlations with
+$\mathcal V$. All expectations in this section without a subscript are at
+criticality or under $P_*$, and $\overline B_e=B_e-\mathbb E B_e$.
+
+\begin{proposition}[One bond]\label{prop:onebond}
+\begin{enumerate}
+\item As $r\to\infty$, $d_{xr}/d_r\to x^{-E}$ locally uniformly in
+$x\in(0,\infty)$. In particular $W$ is regularly varying of index
+$3-E$ and $W(r+1)/W(r)\to1$.
+\item Let $\varepsilon,\eta>0$. There are $a\in(0,\eta]$ and an even
+polynomial $H$ in finitely many smooth smears supported in
+$\{e^{-a}\varepsilon<|x|_2<e^a\varepsilon\}$ with
+$\|H(\Phi)-v_{0,\varepsilon}\|_2\le\eta$, such that for all
+sufficiently large $r$ and all bonds $e$ with first endpoint $z$
+\[
+  \Bigl\|\frac{\mathbb E[\overline B_e\mid\sigma_x,\ |x-z|_2>
+             e^{-a}\varepsilon r]}{d_{e^{-a}\varepsilon r}}
+        -H_{z/r}(X_r)\Bigr\|_2\le\eta .
+\]
+Here $H_y$ is the polynomial $H$ with all tests translated by $y$, and
+$H_y(X_r)$ is its value at the lattice field \eqref{eq:Xr}. For given $\eta$
+the number $a$ can be chosen arbitrarily small and independent of
+$\varepsilon$, and the polynomials for different $\varepsilon$ can be chosen as
+dilations of a single one.
+\end{enumerate}
 \end{proposition}
-
-\noindent\textit{Reduction of Proposition~\ref{prop:fast} to a signed response.}
-We give details since a result about variations with subpower growth
-in both directions would not apply to a growing perturbation.
-
-\paragraph{Columns.}
-Use $V,D,H$ from \cite[(40.10)--(40.14)]{huang}, with $H=H_{s_*}$.
-Here $V$ extracts the share of a local function assigned to the
-origin by the symmetric product resampling rule, and $D$ sums
-the shares of translates. Let $K_0$ integrate a reading at zero
-given all other readings under $\pi$. For a direction $g$ set
-\[
- F=Vg,\qquad b=D\lambda_{\rm ch}(s_*)g,\qquad
- F'=\sum_{i\in\{0,\ldots,B-1\}^3} U\tau_i F+bH .
-\]
-Then
-\begin{equation}\label{eq:derlog}
- Lg=\sum_{k\in\mathbb Z^3}(I-K_0)\tau_k F',
- \qquad V Lg=D F'.
-\end{equation}
-To prove the first identity, let $Z_{D,M}$ be the numerator of
-\cite[(39.19)]{huang}, with fine log change $zg$ and with the
-output multiplier varied by $zb$ to first order. Use finite
-observation cubes $D\subset M$. Write $w^{[0]}$ for replacement
-of the central outcome by the reference value. In the difference
-of log numerators at $w,w^{[0]}$ the derivative at zero is a sum
-of one-insertion differences. Indeed differentiating the exponential
-of the fine changes inserts exactly the finite-volume share
-$\psi^g_{a,D}$ at each fine site $a$. A multiplier change
-differentiates one inverse in the product, once for each coarse
-site. For fixed $a=Bk+i$ the former log derivative converges to
-$\tau_k U\tau_i Vg$ by \cite[Lemmas 39.4--39.5]{huang}.
-For fixed $k$ the latter log derivative converges to $b\tau_k H$
-by the definition of $H$. In the difference, the marked cluster
-has to meet zero. Its bound in (39.30) there is
-$C_B(\|g\|_\gamma+|b|)e^{-c|k|}$ in a stronger norm before taking
-limits. The analytic estimates hold on a common disk, so Cauchy's
-formula and this summable bound give the derivative of the limiting
-log ratio. It is
-\[
-          \sum_k ((\tau_k F')(w)-(\tau_k F')(w^{[0]})).
-\]
-Differentiating the final log normalization subtracts the conditional
-mean at $K_0$ of this entire expression. The reference terms then
-cancel. In the resulting series a component avoiding the origin
-gives zero. A component on $S$ contributes at most $|S|$ translates
-of connected cost at most $C e^{\gamma|S|}$ times its supremum,
-since $K_0$ integrates against the bounded algebra element $e^{s_*}$.
-The stronger norm absorbs $|S|$. This proves the first equality of
-\eqref{eq:derlog} on all directions. The second follows by applying
-$V$, which kills functions independent of the central site.
-Cell-centred reflections and permutations preserve $V$,
-the inverse in (39.10) there and the critical experiment. A reflection
-of the output cell sends the input locations in the sum over $i$
-to the reflected list of $B^3$ cells. The one-block gain derivative
-$H$ obeys the same symmetry by its definition as the derivative
-at just that block. Consequently the first formula is invariant
-under the cell group, as asserted.
-
-For $0<\nu\le3$ let $u_\nu$ be the radial column $a_\nu$ projected
-onto the invariants of the vertex group including spin reversal.
-\begin{projectionlemma}
-For each such positive energy the derivative satisfies
-\begin{equation}\label{eq:left}
-             u_\nu V L=B^{3-\nu}u_\nu V .
-\end{equation}
-\end{projectionlemma}
 \begin{proof}
-By \cite[(39.35), (40.9), (40.14)]{huang},
-$u_\nu U=B^{-\nu}u_\nu$, $u_\nu\tau_i=u_\nu$ and $UH=0$.
-In particular $u_\nu H=0$. By (40.10) there on each component
-$u_\nu D=u_\nu$, since $u_\nu$ kills constants. Sum in the
-stronger norm. Thus \eqref{eq:derlog}, equivalently (40.11)
-after applying $V$ to the derivative, gives
-\[
- u_\nu VLg=u_\nu F'
-   =\sum_{i\in\{0,\ldots,B-1\}^3} B^{-\nu}u_\nu Vg
-   =B^{3-\nu}u_\nu Vg.
-\]
+(2) By translation invariance we may let $z=0$. There are three
+orientations of $e$, exchanged by the cubic symmetries. Use the
+annuli, the integer $L$ and the splitting of
+\cite[Lemma 3.2]{thermal} at criticality, with half-width
+$a\le\eta$ and with error $\eta_0$ to be chosen small in terms of
+$\eta$. By simplicity the first summand is a line. At scale $\rho$ it is
+spanned by a polynomial $H$ in smooth smears on the unit annulus,
+evaluated in critical units at scale $\rho$, centred and normalized,
+where $\|H(\Phi)-v_{0,1}\|_2\le\eta/4$. By moment convergence the
+centring and the normalization change it by $o(1)$ as
+$\rho\to\infty$, if $H(\Phi)$ has mean zero and norm one, as we may
+assume.
+
+Run the proof of Lemma~\ref{lem:bond-production}(1) along the radii
+$\rho_j=\rho_0L^j$ with $\rho_nL^{-n}=\rho_0\in[r_*,Lr_*)$ and
+$\rho_n=\varepsilon r$. Only finitely many different lattice annuli
+occur at the initial radius, so its constants are uniform. That proof
+shows that the normalized prediction of $\overline B_e$ on the annulus of
+scale $\rho_j$ is within $O(c_*^{-1}2^{-j})$ of a unit vector $h_j$ whose
+component orthogonal to the first summand is at most $\eta/4$, if
+$\eta_0$ is small, and that its orientation is positive for large
+$j$. As $r\to\infty$ also $n\to\infty$. The annulus of scale $\rho_n$ is
+the set $e^{-a}\varepsilon r<|x|_2<e^a\varepsilon r$. For large $r$ it
+contains all sites with $|x|_2>e^{-a}\varepsilon r$ that are adjacent to the
+ball $|x|_2\le e^{-a}\varepsilon r$. By the Markov property the prediction on
+the exterior $|x|_2>e^{-a}\varepsilon r$ of this ball depends only on these
+sites. It is therefore equal to the prediction on the annulus, and its norm is
+$d_{e^{-a}\varepsilon r}$. Rescaling $H$ to radius $\varepsilon$ gives part
+two for all three orientations with the same $H$. The polynomial on the unit
+annulus and $a$ were fixed before $\varepsilon$, which proves the last
+statement.
+
+(1) Let $0<x<x'$, and let $a$ and $H$ be as in part two for $\varepsilon=x$,
+with $a$ so small that $e^ax<e^{-a}x'$. The dilation of the same
+polynomial to radius $x'$ serves for $\varepsilon=x'$. Call it $H'$. Let $e$
+have first endpoint zero. Since $H'(X_r)$ depends only on spins at
+distance more than $e^{-a}x'r$ from the origin, part two at $x'$ and at $x$
+gives two evaluations,
+\begin{align*}
+ \mathbb E[\overline B_eH'(X_r)]
+   &=d_{e^{-a}x'r}\bigl(\mathbb E[H'(X_r)^2]+O(\eta)\bigr)
+    =d_{e^{-a}x'r}\bigl(1+O(\eta)+o(1)\bigr),\\
+ \mathbb E[\overline B_eH'(X_r)]
+   &=d_{e^{-a}xr}\bigl(\mathbb E[H(X_r)H'(X_r)]+O(\eta)\bigr)
+    =d_{e^{-a}xr}\bigl((x/x')^E+O(\eta)+o(1)\bigr).
+\end{align*}
+The last step uses moment convergence and
+$\mathbb E[v_{0,x}v_{0,x'}]=\langle v,(x/x')^Dv\rangle=(x/x')^E$. Put
+$\rho=e^{-a}r$. All limit points of $d_{x'\rho}/d_{x\rho}$ as
+$\rho\to\infty$ are therefore within $O(\eta)$ of $(x/x')^E$. Let
+$\eta\downarrow0$. Convergence is locally uniform because $d$ is
+nonincreasing and the limit is continuous. The remaining assertions follow.
 \end{proof}
-At $E$ the row on the right is
-nonzero. Take a cylinder $h$ with nonzero column, which exists
-by \cite[Proposition 39.6]{huang}. Then $D h$ has the same column,
-and $D h=V\sum_{k:\,0\in k+\operatorname{supp}h}\tau_k h$.
-Average the sum inside $V$ over the cell group. The column is unchanged
-by its translations and symmetries. Simplicity of the even energy
-(Theorem~\ref{thm:simple-E}) makes this row one-dimensional. The row is nonzero even on the
-range of $L$ by \eqref{eq:left}, hence on the chart hyperplane.
-The derivative of the compact analytic map of
-\cite[Theorem 39.2]{huang} is compact by norm approximation by
-difference quotients on the unit ball. The nonzero left row
-gives $\Lambda$ in the spectrum of the adjoint and hence of
-$L$. Since $\Lambda\ne0$, it is an eigenvalue by the
-Riesz--Schauder theorem. Thus it suffices to show
-that no eigenvector of modulus at least $\Lambda$ lies in the kernel of $u_E V$.
-This will also exclude a generalized vector, by applying the row to
-its eigenvector equation of order two.
 
-\paragraph{A signed change of the marginal law.}
-Suppose $Lg=\rho g$, $|\rho|\ge\Lambda$, and $u_E Vg=0$.
-By \eqref{eq:left}, $u_\nu F=0$ through energy three.
-The same holds for $F'$ and each of its summands. For such
-a function $f$ write
+For distinct points put
 \[
-        P_f(a)=\sum_k\operatorname{Cov}_\pi(a,\tau_k f),
-        \qquad P=P_F .
+  \mathsf c(x_1,\ldots,x_\ell;y_1,\ldots,y_k)=
+   \kappa\bigl(\Phi(x_1)\cdots\Phi(x_\ell);\mathcal V(y_1);\ldots;
+                \mathcal V(y_k)\bigr),
 \]
-These are bounded functionals by \cite[Lemma 40.6]{huang}.
-They are invariant under translating $f$, so
-$P_{F'}=P_{DF'}=P_{VLg}=\rho P$. To justify the first equality,
-one cannot assume the individual components of $F'$ have zero
-low columns. Instead expand $(D-I)F'$ componentwise by (40.10)
-there. On a component $h_S$, up to a constant, the difference is
-$\sum_{i\in S}(\tau_{-i}-I)V_i h_S$. Each difference separately
-is admissible and gives zero by (40.16). Its summed cost over $i$
-is at most $C |S|e^{\gamma |S|}\|h_S\|_\infty$ since both rooted
-supports contain zero. Sum using the stronger norm. Odd tests
-give zero by spin reversal. On observables on a fixed
-finite set the signed measures have bounded density relative to
-$\pi$. More precisely the bound for $P$ on a cube of radius $m\ge1$
-is $Cm^3\|g\|_\gamma$ by the proof of (40.19) there. One may average
-$F$ about a vertex in this calculation, since it is cell-symmetric
-and the difference is a finite sum of translation differences.
-In particular use the centred vertex average, which has no column
-through energy three. From \eqref{eq:derlog}, for continuous cylinders $a$,
-\begin{equation}\label{eq:condresp}
-             P(a-K_0a)=\pi(ag).
-\end{equation}
-In fact apply $P_{F'}$ on the left, condition each insertion at zero
-and divide by $\rho$. This holds also for continuous tests in
-$\mathcal B$ by density and boundedness of conditional integration
-against $\exp(s_*)$.
+the joint cumulant in which the product of the spins occupies one slot. It
+is the usual polynomial in the correlations of $\Phi$ and $\mathcal V$ at
+these points, where $\mathcal V$ has mean zero.
 
-We stop the eigenvector argument briefly to give two estimates
-for this signed marginal. They use the vanishing of the projected
-columns through energy three.
-
-\begin{lemma}[One-step signed response]\label{lem:signedstep}
-With the notation of the preceding argument let $G_\lambda a$
-denote integration of a coarse cylinder against the product of the
-signed one-block inverses (39.10) of \cite{huang}. For a finite array
-of real readings and labels, let $a$ be a bounded Borel function
-or a product of label indicators and polynomials or exponentials
-of linear forms in those readings. Then
-\begin{equation}\label{eq:subresp}
-     \rho P(a)=P(G_{\lambda_0}a)
-             +b\,\pi(\partial_\lambda G_{\lambda_0}a).
+\begin{proposition}[Derivatives]\label{prop:derivatives}
+Let $f_1,\ldots,f_\ell$ be bounded, supported in $|x|_2\le L$ and
+continuous outside a closed set of measure zero, let
+$G_r=\prod_iX_r(f_i)$, and let $B_K$ be the ball of radius
+$K\ge L$ about zero. For every $k\ge1$ the function
+$\prod_if_i(x_i)\,\mathsf c(x;y)$ is integrable on
+$(\mathbb R^3)^\ell\times B_K^k$, and
+\begin{equation}\label{eq:derivlimit}
+ \lim_{r\to\infty}\frac1{W(r)^k}\sum_{e_1,\ldots,e_k\in\mathcal B_r}
+   \kappa_0(G_r;B_{e_1};\ldots;B_{e_k})
+  =3^k\int_{B_K^k}\int\prod_{i=1}^\ell f_i(x_i)\;
+      \mathsf c(x;y)\,dx\,dy .
 \end{equation}
-Here $\partial_\lambda$ acts simultaneously at the output sites.
-\end{lemma}
+The limit does not change if every $f_i$ is replaced by
+$f_i\circ U$ with the same $U\in O(3)$.
+\end{proposition}
 \begin{proof}
-First take $a$ bounded. By \cite[(39.31)]{huang}, the part of
-$P_{F'}(a)$ from the fine sites is
-\[
- \sum_{k,i}\operatorname{Cov}_\pi(a,\tau_k U\tau_i F)
- =\sum_{k,i}\operatorname{Cov}_\pi(G_{\lambda_0}a,\tau_{Bk+i}F).
-\]
-We used $\pi G_{\lambda_0}a=\pi a$ and $\pi U=\pi$.
-For a cylinder on any fixed set $I$ the bound of (40.17) there
-on its distant covariances costs only its first norm, with a
-summable power. For nearby sites use boundedness of the inserted
-test. Thus the sum is absolutely convergent for any integrable
-cylinder on $I$, by truncation. Here $G_{\lambda_0}a$ uses a fixed
-finite set and is integrable by (39.12), applied cellwise with
-clearance. This proves that the displayed sum is $P(G_{\lambda_0}a)$.
+Both sides vanish by spin reversal if $\ell$ is odd. Let $\zeta>0$ and
+divide $\mathbb R^3$ into half-open cubes of side $\zeta$ from one grid.
+The cube of a spin at $x$ is the one containing $x/r$, and the cube of a
+bond with first endpoint $z$ is the one containing $z/r$. We call a list
+of $\ell$ sites and $k$ bonds \emph{near} if two of its $\ell+k$ cubes are
+equal or have touching closures, and \emph{far} otherwise. In a near list
+two positions have distance at most $2\zeta r$. By
+Proposition~\ref{prop:sums}(2) the near lists contribute to the left side
+of \eqref{eq:derivlimit} at most $C\varpi(2\zeta)$ in absolute value for
+all large $r$.
 
-For one marked output $k$ let $p_D$ be the actual critical
-probability density of the outputs on a large finite cube $D$
-containing $k$. Use $\partial_k$ for a change only of its multiplier.
-The critical fine noises are independent given the spins. Integrate
-them by (39.11), first with the multiplier in a neighborhood of
-$\lambda_0$ and then differentiate at $\lambda_0$. If $F_{w_k}$
-is the resulting one-cell likelihood on the spin signals, this gives
-\[
- \frac{\partial_k p_D}{p_D}
-      =\mathbb E\left[\frac{\partial_k F_{w_k}}{F_{w_k}}
-                        \ \middle|\ w_D\right].
-\]
-The score has finite first norm by (39.5), (39.12) and Cauchy's
-formula. The quotients thus converge in first mean as $D$ increases.
-To identify this limit with $\tau_k H$, use the finite numerator
-defining $H$ in (39.19). At the base, after integration of the fine
-noises, the only additional weights are positive finite labels in
-the exterior. With all the other readings common, use (32.17) on
-a separating band, first with $F_{w_k}$ inside, then with the
-positive and negative parts of $\partial_k F_{w_k}$. Removing the
-exterior changes each nonzero integral by a common factor times
-$1+O(e^{-c\,\mathrm{dist}(k,D^c)})$. After division, the error is
-uniformly of this order because the ratio with $|\partial_k F_{w_k}|$
-in the numerator is bounded. Indeed clearance compares the hidden
-law at the marked block with its marginal and (39.5), (39.12)
-bound the two one-block integrals from below and above respectively.
-The log derivative of the finite numerator tends to $\tau_k H$
-by Lemma 39.4 there. This proves the identification without an
-infinite product of signed kernels. Therefore
-\[
- \pi(a\tau_k H)=\pi(\partial_k G_{\lambda_0}a).
-\]
-It vanishes when $k$ is outside the array, in particular $\pi H=0$.
-Summing this identity proves \eqref{eq:subresp} for bounded tests.
-
-For the extension, (39.12) bounds the integrated absolute value
-of each inverse, and on a smaller disk its derivative, uniformly
-in the prescribed output. For a finite array the product bound is
-finite by conditional independence of the fine noises and clearance
-for the hidden blocks. Thus $\pi(|G_\lambda a|)$ and the corresponding
-derivative cost are bounded by a constant depending on the array
-times $\int |a|\,d\nu^I$, where $\nu$ denotes the one-site reference
-and $I$ the array. The same estimates for a signed input follow
-from the bounded relative densities on the fixed fine array. The
-real reference is a mixture of two Gaussians. Truncation proves
-the stated extension, locally uniformly in complex frequencies
-by the same domination.
-\end{proof}
-
-Write $P_I$ for the signed finite-array measure furnished by
-\eqref{eq:condresp} and the density bound preceding it. We also
-write $P(h)=P_I(h)$ for any integrable function of that array.
-These values agree under enlarging $I$, by consistency on
-cylinders and absolute continuity.
-
-For the next two arguments define
-\[
- r(v,y)=\frac{e^{-v^2/(2\alpha^2)}}{1-\theta}
-             \left(e^{vy/\alpha}-\theta e^{8v^2/\alpha^2}\right),
- \qquad H_k(y)=u_0^{-k}\partial_v^k r(0,y).
-\]
-Indeed the moment generating function of $y/\alpha$ at signal
-$x$ is $(1-\theta)e^{vx+v^2/(2\alpha^2)}+
-\theta e^{8v^2/\alpha^2}$. Thus $\mathbb E[r(v,y)\mid x]=e^{vx}$
-and $H_k$ has conditional mean $(x/u_0)^k$. The symbol $r(v,y)$
-denotes this function only when it has two arguments.
-
-\begin{lemma}[Fine-grid moment bound]\label{lem:finebound}
-Fix a bounded list of $n\ge1$ unit principal cells and put
-$a=B^{-m}$ for $m\ge0$. For any list $Z$ of centres of
-side-$a$ descendants of these cells, repetitions allowed, set
-\[
- l_i=\min\left(1,\min_{j\ne i}(|z_i-z_j|_2\vee a)\right),
- \quad W=\prod_i l_i^{-\Delta},\qquad
- h_Z=\prod_{z\ {\rm distinct}}a^{-k_z\Delta}H_{k_z}(y_z),
-\]
-where $k_z$ counts occurrences and $y_z$ is the reading at
-that site in fine units. Take $l_1=1$ for $n=1$. Then
-\begin{equation}\label{eq:cheapresponse}
-                 |P(h_Z)|\le C_n W(1+|\log a|).
+\emph{The far part.} It is a sum over finitely many choices of cubes
+$q_1,\ldots,q_\ell,q_1',\ldots,q_k'$ whose closures are pairwise disjoint.
+Fix such a choice, put $g_i=f_i\mathbf1_{q_i}$, and let the bond $e_l$ have
+its first endpoint $z_l$ in $rq_l'$. Cumulants with at least two slots do
+not change if the bonds are centred. They are polynomials in expectations of
+the form
+\begin{equation}\label{eq:block}
+   \mathbb E\Bigl[M_r\prod_{l\in J}\overline B_{e_l}\Bigr],
+   \qquad J\subseteq\{1,\ldots,k\},\qquad
+   M_r=\prod_iX_r(g_i)\ \hbox{or}\ M_r=1 .
 \end{equation}
-The constant may depend on the fixed window, $B$ and $\|g\|_\gamma$,
-but is uniform in $m$ and the list. If descendants are drawn
-independently for all occurrences with their principal weights,
-$\mathbb E_Z W$ is uniformly bounded.
-\end{lemma}
+We show that
+\begin{equation}\label{eq:blocklimit}
+   d_r^{-|J|}\,\mathbb E\Bigl[M_r\prod_{l\in J}\overline B_{e_l}\Bigr]
+   -\mathbb E\Bigl[M\prod_{l\in J}\mathcal V(z_l/r)\Bigr]\longrightarrow0
+\end{equation}
+uniformly in these bonds, where $M=\prod_i\Phi(g_i)$ or $M=1$
+respectively.
 
+Let $\varepsilon=\zeta/4$, let $\eta\in(0,1/10)$ and take $a$ and $H$ from
+Proposition~\ref{prop:onebond}. The balls of radius
+$e^{a}\varepsilon r$ about the points $z_l$ are at mutual distance at least
+$c\zeta r$, and they have this distance also from the supports of the
+$g_i(\cdot/r)$. Let $P_l$ be the prediction of $\overline B_{e_l}$ on the
+exterior of the ball of radius $\varepsilon_ar$ about $z_l$, where
+$\varepsilon_a=e^{-a}\varepsilon$. Given the spins outside these balls, the
+bonds are independent. Hence the expectation in \eqref{eq:block} does not
+change if each $\overline B_{e_l}$ is replaced by $P_l$. We have
+$|P_l|\le C_\zeta d_{\varepsilon_ar}$ pointwise. To see this, predict first
+at radius $\varepsilon_ar/2$, where the second norm is at most
+$C d_{\varepsilon_ar}$, and use the second clause of
+\cite[Corollary 14.10]{huang} for the remaining step. Let $\clip$ denote
+truncation at a level $C_\zeta$ which also bounds
+$|v_{y,\varepsilon}|$. By Proposition~\ref{prop:onebond}
+\[
+  \Bigl\|\frac{P_l}{d_{\varepsilon_ar}}-\clip H_{z_l/r}(X_r)\Bigr\|_2
+          \le\eta ,\qquad
+  \bigl\|\clip H_y(\Phi)-v_{y,\varepsilon}\bigr\|_2\le\eta .
+\]
+The second norm of $M_r$ is bounded by Lemma~\ref{lem:moments}. Replace
+the factors one at a time. This gives
+\[
+  d_{\varepsilon_ar}^{-|J|}\,
+  \mathbb E\Bigl[M_r\prod_{l\in J}\overline B_{e_l}\Bigr]
+   =\mathbb E\Bigl[M_r\prod_{l\in J}\clip H_{z_l/r}(X_r)\Bigr]
+      +O_\zeta(\eta).
+\]
+For fixed $\eta$ and points $y_l$ in the closures of the $q_l'$, the
+expectation $\mathbb E[M_r\prod_l\clip H_{y_l}(X_r)]$ converges to the same
+expression with $\Phi$ in place of $X_r$. Indeed the smears converge
+jointly in law. The functions $g_i$ may be approximated by smooth
+functions outside a set of small measure using
+Lemma~\ref{lem:moments}, and all moments are uniformly bounded. The
+expectations are equicontinuous in the $y_l$, again by
+Lemma~\ref{lem:moments}, so convergence is uniform. In the limit replace
+$\clip H_{y_l}(\Phi)$ by $v_{y_l,\varepsilon}$, with an error
+$O_\zeta(\eta)$. Finally
+$d_{\varepsilon_ar}/d_r\to\varepsilon_a^{-E}$ by
+Proposition~\ref{prop:onebond}(1), and
+$\varepsilon_a\to\varepsilon$ as $\eta\downarrow0$. Since
+$\varepsilon^{-E}v_{y,\varepsilon}$ represents $\mathcal V(y)$, this proves
+\eqref{eq:blocklimit}.
+
+The number of bonds with first endpoint in a region $r\Lambda$ is
+$3r^3|\Lambda|+o(r^3)$ for a Jordan measurable set $\Lambda$, and
+$W(r)^{-k}=r^{-3k}d_r^{-k}$. Bonds of which only the first endpoint lies in
+$|x|_2\le Kr$ are not in $\mathcal B_r$. There are $O(r^2)$ of them, and by the
+pointwise bounds above they would contribute $O_\zeta(r^{-1})$. The correlations are continuous on the
+product of the closures of the cubes. By \eqref{eq:blocklimit} the
+contribution of the chosen cubes converges to
+\[
+   3^k\int_{\prod_l(q_l'\cap B_K)}\int_{\prod_iq_i}
+      \prod_if_i(x_i)\,\mathsf c(x;y)\,dx\,dy .
+\]
+
+\emph{Conclusion.} Denote the left side of \eqref{eq:derivlimit} before
+the limit by $\mathsf D(r)$ and the limit of its far part by
+$\mathsf F(\zeta)$. Then
+$\limsup_{r\to\infty}|\mathsf D(r)-\mathsf F(\zeta)|\le C\varpi(2\zeta)$ for
+every $\zeta$. Hence $\mathsf D(r)$ is a Cauchy family, and its limit is
+$\lim_{\zeta\downarrow0}\mathsf F(\zeta)$.
+
+For integrability apply the preceding limit to each product of
+subcubes of a fixed far product. The sum of the absolute values of these
+limits is at most the lower limit of the lattice sums in which absolute values
+are taken for every list of sites and bonds. By \eqref{eq:weighted},
+averaged over the shift, these sums are bounded independently of $\zeta$.
+Refining the subcubes shows that the integral of
+$|\prod_if_i(x_i)\,\mathsf c(x;y)|$ over the far set at side $\zeta$ has the
+same bound. As $\zeta\downarrow0$ through powers of two the far sets
+increase to the set of lists of distinct points. This proves integrability and
+\eqref{eq:derivlimit}. The function $\mathsf c$ is invariant when an
+element of $O(3)$ is applied to all points, and $B_K$ is a ball. This
+proves the last assertion.
+\end{proof}
+
+\section{Continuation in the temperature}\label{sec:continuation}
+
+Write $X_{t,r}$ for the field \eqref{eq:Xr} under the homogeneous
+zero-field law at $\beta=\beta_c-t$, $t\ge0$.
+
+\begin{proposition}\label{prop:thermalfield}
+For every $s\ge0$ there is a law $Q^{(s)}$ on $\mathcal S'(\mathbb R^3)$
+with the following property. If $r\to\infty$ and $t\ge0$ varies such that
+$tW(r)\to s$, then $X_{t,r}$ converges to $Q^{(s)}$ in law on
+$\mathcal S'(\mathbb R^3)$ and in all joint Schwartz moments. Moreover
+\begin{enumerate}
+\item $Q^{(0)}=P_*$, and $Q^{(s)}\to P_*$ in law and in all joint moments
+as $s\downarrow0$,
+\item if $\Phi$ has law $Q^{(s)}$ and $x>0$, then
+$x^\Delta\Phi(x\,\cdot)$ has law $Q^{(x^{3-E}s)}$,
+\item every $Q^{(s)}$ is invariant under Euclidean motions and spin reversal,
+is reflection positive and is not Gaussian.
+\end{enumerate}
+\end{proposition}
 \begin{proof}
-Use the centred vertex average $f$ of $F$ as justified after
-\eqref{eq:left}. It has bounded connected norm and zero radial
-columns through energy three, including its constant. We derive
-the unsubtracted estimate directly. At $y\in a\Z^3$ put
-$r=\min_i |y-z_i|_2\ge a/2$. The functional $P$ acts in local cell units on the
-fine array. The actual first-order coefficient at level $-m$
-will be $\rho^{-m}P$. Before that multiplier is applied we have
+\emph{Compact tests and the localized law.} Let $f_1,\ldots,f_\ell$ be
+smooth with support in $|x|_2\le L$, and let $S>0$, $K\ge L$. Let
+$\mathsf m_r^K(s)$ be the expectation of $G_r=\prod_iX_r(f_i)$ under the
+localized law $\mu_{r,s}$ of Section~\ref{sec:cumulants}, $0\le s\le S$.
+Only finitely many couplings depend on $s$, so $\mathsf m_r^K$ is a smooth
+function and
 \[
-  P(h_Z)=a^3\sum_{y\in a\Z^3} P_a(y),\qquad
-  P_a(y)=a^{-3}\pi(h_Z\tau_{y/a}f).
+  \frac{d^k}{ds^k}\mathsf m_r^K(s)
+   =\frac{(-1)^k}{W(r)^k}\sum_{e_1,\ldots,e_k\in\mathcal B_r}
+     \kappa_s(G_r;B_{e_1};\ldots;B_{e_k}).
 \]
-This is an identity on finite arrays for the integrable test by
-the first-norm extension of \cite[(40.17)]{huang}.
-In particular the norm of the test may initially depend on $a$.
-We now bound the sum uniformly up to the displayed logarithm.
+By Proposition~\ref{prop:sums}(1) this is at most $C^{k+1}k!$ in
+absolute value, with $C$ independent of $k$, $r\ge r_0$ and $s\in[0,S]$. Hence
+every sequence $r\to\infty$ has a subsequence along which
+$\mathsf m_r^K$ converges uniformly on $[0,S]$ with all derivatives, and
+the limit satisfies the same bounds. It is thus real analytic on
+$[0,S]$ and is determined by its derivatives at zero. These do not depend
+on the subsequence, by Proposition~\ref{prop:derivatives} and, for $k=0$, by
+critical moment convergence. Therefore
+\[
+       \mathsf m_r^K\longrightarrow\mathsf m^K
+                 \qquad\hbox{uniformly on}\ [0,S]
+\]
+as $r\to\infty$. By the last assertion of
+Proposition~\ref{prop:derivatives} and invariance of $P_*$, the function
+$\mathsf m^K$ does not change if all $f_i$ are replaced by $f_i\circ U$,
+$U\in O(3)$, since its derivatives at zero do not change.
 
-\paragraph{Projection and discarded supports.}
-Group a connected decomposition of $f$ by integer enclosing radius
-$j\ge1$ in cell units including the whole cells. Centre each term
-and impose spin-even symmetry by averaging. The resulting $f_j$
-satisfy
-$\sum_j e^{c j}\|f_j\|_\infty\le C\|g\|_\gamma$ for some $c>0$
-since radius is bounded by a constant times support size.
-For the column at energy $\nu$ we have
-\[
-       \|a_\nu(f_j)\|\le [2(j+1)]^\nu\|f_j\|_\infty
-\]
-by prediction at radius $2(j+1)$ as in \cite[Section 40.3]{huang}.
-Let $R=r/a$, take $0<\varepsilon<1/200$ and retain
-$f^{[R]}=\sum_{j\le\varepsilon R}f_j$.
-For $0\le\nu\le3$ subtraction of the discarded columns gives
-\[
- \|a_\nu(f^{[R]})\|
- \le\sum_{j>\varepsilon R}[2(j+1)]^\nu\|f_j\|_\infty
- \le C e^{-c_1R}.
-\]
-There are finitely many such energies. Average the noises and project the
-retained part to the sphere at $y$ of radius $r/8$, writing $G_r$
-for this prediction including $a^{-3}$. If nonzero, $R\ge200$,
-and $2(j+1)\le R/8$ for each retained term. The column of order
-$\nu$ on that sphere has factor $(8/R)^\nu$ in cell units.
-On the orthogonal complement of the low energies, radial transfer
-from the separate enclosing spheres gives
-\[
- \begin{split}
- a^3\|G_r\|_2
- &\le C e^{-c_1R}+
-       \sum_{j\le\varepsilon R}
-       \left(\frac{16(j+1)}R\right)^3\|f_j\|_\infty
- \le C R^{-3}.
- \end{split}
-\]
-For $s=2^h r$, $h\ge1$, use instead the unprojected term
-$G_s=a^{-3}\tau_{y/a}(f^{[s/a]}-f^{[s/(2a)]})$, of radius
-at most $\varepsilon s$. For any fixed $d\ge0$,
-\[
- \|G_r\|_2\le C r^{-3},\qquad
- (1+s/a)^d\|G_s\|_\infty
- \le C a^{-3}(1+s/a)^d e^{-c_1s/(2a)}
- \le C_d r^{-3}e^{-c_2s/a}\quad(s>r).
-\]
-Here $c_2>0$ is smaller than $c_1/2$, and $r\le s$ absorbs
-the factor $(r/a)^3$. Set $q_r=r^{-3}$ and
-$q_s=r^{-3}e^{-c_2s/a}$ for $s>r$. Denote the corresponding
-parts of $P_a(y)$ by $P_{a,s}$. The size-$r$ replacement preserves
-the pairing since its sphere misses all marks when nonzero.
+\emph{Removing the localization.} Let $K\ge C_0L$, $0\le s=tW(r)\le S$ and
+$r\ge r_0(K)$. We compare the homogeneous law at $\beta_c-t$ with
+$\mu_{r,s}$. Both have the coupling $\beta_c-t$ on every bond with an
+endpoint in $|x|_2\le Kr/2$. For every assignment $\xi$ outside this ball
+they therefore have the same conditional law $\pi_\xi$ for the spins in
+$|x|_2\le Lr$. By \cite[Corollary 14.10]{huang}, applied to either
+law, the density of $\pi_\xi$ relative to the unconditional law of these
+spins lies between $e^{-\varepsilon_K}$ and $e^{\varepsilon_K}$, where
+$\varepsilon_K=C(L/K)^{p_-/2}$. Fix one $\xi$. The two unconditional laws
+in $|x|_2\le Lr$ thus have relative density between
+$e^{-2\varepsilon_K}$ and $e^{2\varepsilon_K}$. With
+Lemma~\ref{lem:moments},
+\begin{equation}\label{eq:removeball}
+ \Bigl|\mathbb E\prod_iX_{t,r}(f_i)-\mathsf m_r^K(tW(r))\Bigr|
+      \le C_G\,(L/K)^{p_-/2}.
+\end{equation}
+The constant depends on the $f_i$ but not on $S$, $t$, $K$ or $r$. Let
+$r\to\infty$ and $tW(r)\to s$. The upper and lower limits of the
+expectation in \eqref{eq:removeball} lie within
+$C_G(L/K)^{p_-/2}$ of $\mathsf m^K(s)$. Let $K\to\infty$. The
+expectation converges, and its limit is
+\begin{equation}\label{eq:mlimit}
+          \mathsf m(s)=\lim_{K\to\infty}\mathsf m^K(s),\qquad
+          |\mathsf m(s)-\mathsf m^K(s)|\le C_G(L/K)^{p_-/2}.
+\end{equation}
 
-\paragraph{Bounds at marks.}
-For $k$ occurrences in a single cell, the real channel, Gaussian
-noise moments and (37.2) give, for each finite $p\ge1$,
-\[
-        \|a^{-k\Delta}H_k(y_z)\|_p\le C_{p,k}a^{-k\Delta}.
-\]
-For a single mark with a clear ball of radius $d\ge 10a$,
-average its noise and predict its spin average on the exterior
-of this ball. For each point in the cell a cube about that point
-of radius $d/4$ lies inside the ball. The point prediction on the
-cube exterior is bounded by $C(d/4)^{-\Delta}$ by
-\cite[Theorem 16.6, (16.19)--(16.22)]{huang} and scaling at
-$P_*$. Conditioning again on the ball exterior contracts the
-supremum. Integrate first for smooth approximations and use
-second-mean convergence of the principal averages to get
-\[
-  \left\|\mathbb E\big[a^{-\Delta}H_1(y_z)
-         \mid\text{spins outside the ball}\big]\right\|_\infty
-                                  \le C d^{-\Delta}.
-\]
-The prediction is on the sphere germ by the Markov property.
-Disjoint clear balls allow simultaneous replacement since the
-noises are independent and each other factor is exterior. For
-a small fixed $\delta>0$ use $d=\delta l_j$ at isolated marks
-with $l_j>C_0a$, $C_0>10/\delta$, whenever those balls are clear.
-At the remaining marks use the raw bound, losing at most
-$C_0^\Delta$ per occurrence relative to $l_j^{-\Delta}$.
-In particular repeated cells have $l_j=a$ and need no such loss.
-H\"older with at most $n$ factors of order $2n$ bounds the
-second norm of the resulting product by $C_n W$.
+\emph{Laws.} By Lemma~\ref{lem:moments} convergence extends to all
+Schwartz tests, the fields are tight on $\mathcal S'(\mathbb R^3)$ by
+the argument with weighted Hermite coefficients in
+\cite[Lemma 3.4]{huang}, and the limiting moments determine the law. This
+gives $Q^{(s)}$ and the asserted convergence. For $t=0$ we have $s=0$, so
+$Q^{(0)}=P_*$.
 
-\paragraph{Three estimates for a fixed list.}
-Let $i$ be a nearest mark, take $0<c_0<1/100$ and use
-$\delta<c_0/10$ above. Constants in the following bounds are
-independent of the mesh depth.
+(1) Each $\mathsf m^K$ is continuous at zero and the bound in
+\eqref{eq:mlimit} is uniform in $s$. Hence $\mathsf m(s)\to\mathsf m(0)$ as
+$s\downarrow0$. Lemma~\ref{lem:moments} gives the assertion for all tests
+and for the laws.
 
-\emph{1. $s=r\ge c_0l_i$.}
-For $j\ne i$ we have $|z_j-y|_2\ge |z_i-z_j|_2/2$.
-Consequently all the selected prediction balls are clear of the
-insertion sphere, also for the nearest mark since
-$\delta l_i\le r/10$. Raw cells miss this sphere whenever
-$G_r\ne0$. With $\widehat h_Z$ the resulting product,
-\[
- |P_{a,r}|=|\mathbb E G_r\widehat h_Z|
-   \le \|G_r\|_2\|\widehat h_Z\|_2
-   \le C_n r^{-3} W .
-\]
+(2) Let $tW(r)\to s$. For a test $f$ put $f_x(z)=x^{-3}f(z/x)$. By
+\eqref{eq:Xr} we have $X_{t,xr}(f)=(b_{xr}/b_r)X_{t,r}(f_x)$. Here
+$b_{xr}/b_r\to x^\Delta$ by regular variation, and
+$tW(xr)\to x^{3-E}s$ by Proposition~\ref{prop:onebond}(1). The variable
+$x^\Delta\Phi(f_x)$ is the value of the field $x^\Delta\Phi(x\,\cdot)$ at
+$f$.
 
-\emph{2. $s>r$ and $s\ge c_0 l_i$.}
-Choose $C_1>\max(2C_0,2/c_0)$ and predict only marks with
-$l_j>C_1s$. These are different from $i$ and their balls
-miss the insertion by the same triangle inequality. For each
-unpredicted occurrence the loss is at most $(C_1s/a)^\Delta$.
-Allow joint integration if any noises are shared with $G_s$.
-Thus, taking $d=n\Delta$ in the tail bound,
-\[
-  |P_{a,s}|\le C_n\|G_s\|_\infty W(1+C_1s/a)^{n\Delta}
-                    \le C_n W q_s .
-\]
-
-\emph{3. $s<c_0 l_i$.}
-The nearest mark is single. Group it with the insertion inside
-the ball of radius $4s$ about $z_i$. When $s=r$ and the
-insertion is nonzero, the radius-$s/8$ prediction of that spin
-and the insertion sphere are disjoint. For $s>r$ use the
-raw moment at the nearest mark and average the noises jointly.
-Denoting the inner variable by $Q_s$, we have
-\[
- \begin{aligned}
- \|Q_r\|_2&\le C s^{-\Delta}\|G_r\|_2
-                         \le C q_r s^{-\Delta} &&(s=r),\\
- \|Q_s\|_2&\le C a^{-\Delta}\|G_s\|_\infty
-                         \le C q_s s^{-\Delta} &&(s>r).
- \end{aligned}
-\]
-The second line uses $d=\Delta$. The remaining product $D_s$
-can be taken outside radius $l_i/2$ at second-norm cost
-$C_n W l_i^\Delta$, since $\delta l_j\le\delta |z_j-z_i|_2$
-at predicted sites and $a\le2s$ at the others. The inner
-variable is spin-odd. By odd radial prediction
-\cite[Lemma 35.3]{huang},
-\[
- |P_{a,s}|=|\mathbb E Q_s D_s|
- \le (8s/l_i)^\Delta
-          (C q_s s^{-\Delta})(C_n W l_i^\Delta)
- \le C_n W q_s .
-\]
-For an empty exterior the pairing is zero.
-
-\paragraph{Summation.}
-Since $\sum_{h\ge1}e^{-c_2 2^h r/a}\le C$, each shell
-$t\le r<2t$, $t\ge a/2$, costs at most
-$a^3 C_n(t/a)^3 W t^{-3}\le C_n W$.
-Outside a fixed multiple of one plus the window diameter
-the centred even $G_r$ pairs with all predicted marks inside
-a fixed ball. Transferring the centred part of their product
-from this ball to radius comparable to $r$ gains $C r^{-2\Delta}$
-by the even spectrum. The $s>r$ terms already have exponential
-decay there. The far shells therefore sum to $O_n(W)$, and
-the remaining $O(1+|\log a|)$ shells give \eqref{eq:cheapresponse}.
-
-For independent continuous principal draws $x_i$, the distances
-$u_i=\min(1,\min_{j\ne i}|x_i-x_j|_2)$ satisfy
-$u_i\le(1+\sqrt3)l_i$ when the draws are projected to descendant
-centres. Therefore
-\[
- \mathbb E_Z W\le(1+\sqrt3)^{n\Delta}
-        \int\prod_i u_i^{-\Delta}\prod_i d\omega_i(x_i)\le C_n
-\]
-by \cite[(34.24), (40.29)]{huang} with ball exponent two and
-$2\Delta<3/2$. This includes coincident descendants.
+(3) Lattice shifts and spin reversal give invariance under translations
+and spin reversal. Invariance under $O(3)$ holds for $\mathsf m^K$ and
+passes to $\mathsf m$. Reflection positivity in the coordinate planes holds
+on the lattice and passes to the limit for polynomials in smears supported
+in an open half-space, which are dense by the exponential moment bound.
+Rotations and translations give all planes. The fourth cumulant of $P_*$
+does not vanish \cite[Theorem 1.1(1)]{huang}. By (1) the fourth cumulant of
+$Q^{(s)}$ does not vanish for small $s$, and by (2) this holds for all $s$.
 \end{proof}
 
-\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:fast}]
-For a finite array $I$ put
+In particular there is no dependence on a subsequence, and all the laws
+$Q^{(s)}$, $s>0$, are dilations of a single one. The scale is
+fixed as follows. By \eqref{eq:growth} $W(r)\to\infty$. Let
 \[
- R_I(t,y)=\prod_{i\in I}r(t_i,y_i).
+       R(t)=\max\{r\in\mathbb Z:\ r\ge1,\ W(r)\le1/t\}
 \]
-Use one factor at each \emph{distinct} site.
-A repeated power of degree $k$ is the $k$th derivative of that
-factor at zero. In signal units the second polynomial is
-$\partial_v^2 r(0,y)=(y^2-1-15\theta)/((1-\theta)\alpha^2)$, whose conditional
-mean is exactly the squared signal. Let $W_I$ be the matrix of the coarse principal
-averages as averages of their fine descendants. Then
-\[
-                  G_\lambda R_I(t,\cdot)
-                       = R_{I_f}(\lambda W_I^{\mathsf T}t,\cdot)
-\]
-on the fine array $I_f$. The one-site expectation computed above
-also holds for complex signals by analytic continuation.
-In the inverse formula \cite[(39.10)]{huang} integrate the imaginary normals first.
-They give precisely the negative quadratic factors above. Integration
-against $(\delta_y-\theta\Gamma_4)/(1-\theta)$ gives the reset
-subtractions. One may start with imaginary arguments and then
-continue analytically on a fixed array by Lemma~\ref{lem:signedstep}.
-Retaining finite labels multiplies the exponential by a trigonometric
-polynomial in the signals. Expand it as a finite Fourier sum and
-apply the same rule with their frequencies added before forming
-each fine factor. Our $B$ subdivides all signal subcells of a label.
-
-Explicitly, at mesh $B^j$ use the formal marginal
-$\pi+z\rho^j P$ modulo $z^2$, for $j\le0$, and the step multiplier
-$\lambda_0+z\rho^j b$ for $j<0$. The order-zero identity is
-$\pi G_{\lambda_0}=\pi$, and the coefficient of $z$ in the push
-forward is $\rho^{j+1}P$ by \eqref{eq:subresp}. For an array
-monomial of total degree $n$ let its critical value in signal units
-be $M$ and its level-zero variation $M'$. At each step each
-occurrence chooses one descendant independently with the averaging
-weights. The frequency identity also proves this for coincident
-choices by differentiation. At depth $m$ let $h_Z^{\rm sig}$ be
-the resulting product of inverse moment polynomials in local
-signal units. With $\mathbb E_Z$ denoting just the averaging over
-choices, the two coefficients give
-\[
- M=\lambda_0^{mn}\mathbb E_Z\pi(h_Z^{\rm sig}),\qquad
- M'=\rho^{-m}\lambda_0^{mn}\mathbb E_Z P(h_Z^{\rm sig})
-      + n M\frac b{\lambda_0}\sum_{j=-m}^{-1}\rho^j .
-\]
-In fact the second term is the derivative of the product of the
-$m$ scalar multipliers each raised to the $n$th power. This
-argument iterates only polynomial identities. Since
-$\lambda_0^m=a^{-\Delta}$, the absolute value of the first term
-is $O((1+m)|\rho|^{-m})$ by Lemma~\ref{lem:finebound}. Define
-\[
-                  v=\frac b{\lambda_0}\sum_{j<0}\rho^j .
-\]
-Thus the level-zero signal moments have variation $v$ times their
-degree times the critical moment. The identical conclusion at level
-$-1$ has scalar $v/\rho$. The entire generating functions are
-determined by their moments, by the Gaussian tail and bounded density.
-Use the finite-label identity from level $-1$ to level zero. Since
-$v/\rho+b/(\rho\lambda_0)=v$, the full signed marginal $P$ on every
-finite array equals $v\partial_{\log u}\pi_{P_*,u}$ at the critical
-gain $u_0$, where $P_*$ denotes the critical field law. This follows
-by Fourier uniqueness after assigning each finite label and using
-the inverse exponential on the real readings. The reset component
-is known and independent of the spins. More explicitly,
-\[
- e^{i\xi y}=(1-\theta)e^{-\xi^2/2}r(i\alpha\xi,y)
-                                     +\theta e^{-8\xi^2}.
-\]
-Expand at each site, retaining all finite labels also at reset
-sites where the argument of $r$ is zero. No signed mass is at the
-compactification endpoints by the finite-array density bound.
-Thus the same statement holds
-for the ordinary Fourier transforms.
-
-By \eqref{eq:condresp} and differentiation of the true critical
-one-site identity in $u$, we obtain
-$g=v\partial_{\log u}s(P_*,u_0)$, first in integrals against
-continuous cylinders and then everywhere by full support.
-For the extension to $K_0 a$, the gain derivative has cost at most
-$C|S|$ on unit tests on $S$ by differentiation of the observation
-likelihoods, hence acts continuously on $\mathcal B$.
-The chart fixes the value at $w_*$, so $g(w_*)=0$ by the eigenvalue
-equation. The gain derivative is nonzero there by
-\cite[(39.8)]{huang}. Hence $v=0$ and $g=0$, as required.
-\end{proof}
-
-\section{Identification up to the length unit}\label{sec:orbit}
-
-Choose a continuous strictly increasing function $W(r)\asymp r^3d_r$
-at large radii. For example interpolate logarithmically at successive
-powers of a sufficiently large fixed integer, using
-Lemma~\ref{lem:bond-production}. Let
-\[
-                     W(R(t))=1/t.
-\]
+for small $t>0$. Since $W(r+1)/W(r)\to1$ we have
+\begin{equation}\label{eq:Rt}
+            tW(R(t))\longrightarrow1\qquad(t\downarrow0).
+\end{equation}
 Then $R(t)\asymp N(t)$ by Proposition~\ref{prop:scale} and
-$R(t)=t^{-1/(3-E)+o(1)}$. We do not presume an asymptotic amplitude
-for the unnormalized lattice energy.
-
-Fix any subsequential law $Q$ of the fields at $\lfloor R(t)\rfloor$.
-For $x>0$ the fields at $\lfloor xR(t)\rfloor$ on this same sequence
-converge to
-\[
-              Q_x=\mathcal L\big(x^\Delta\Phi_Q(x\,\cdot)\big),
-                   \qquad \mathcal L(\Phi_Q)=Q .
-\]
-This follows from regular variation of $b_r$, the exact change of
-variables on step fields and equicontinuity of the test bounds.
-It holds also for ratios tending to $x$. By
-Lemma~\ref{lem:rot} and diagonal selection, $Q_x\to P_*$ as
-$x\downarrow0$, uniformly over these subsequential laws. For all
-$0<x\le x_0$ with $x_0$ small enough, Proposition~\ref{prop:chart}
-assigns a limiting conditional $s_Q(x)$ continuously in $(Q,x)$.
-The comparison includes $x=0$ with value $s_*$. In particular
-\begin{equation}\label{eq:orbit-rel}
-                 s_Q(x)=T(s_Q(x/B)).
-\end{equation}
-Rounding does not affect this equation by using a multiple of $B$
-at the coarser scale.
-
-\begin{lemma}\label{lem:reconstruct}
-If two such laws $Q,Q'$ have $s_Q(x B^{-j})=s_{Q'}(x' B^{-j})$
-for every integer $j\ge0$, then $Q_x=Q'_{x'}$.
-This includes comparison with the constant critical trajectory.
-\end{lemma}
-\begin{proof}
-At one of these levels, compare the reading laws on a fixed finite
-array. Given all readings outside a cube of radius $M$ the law on
-the cube is determined continuously by the conditional log densities. Change the sites one at a time from a common reference configuration
-and normalize the resulting ratios. The formula is valid at every
-exterior by continuity and full support. The probability of an
-event on the fixed array, with any exterior prescribed, differs from
-its unconditional probability by $O_{\rm array}(M^{-p_-/2})$
-uniformly in the lattice scale. Indeed use
-\cite[Corollary 14.10]{huang} with the array's spins and all spins
-outside the cube, then integrate the independent channels, first
-for finite exterior events and finally by continuity. For the
-lattice approximation, the two sets of spins have radii of order
-$r$ and $Mr$, respectively, with constants depending on the array.
-Pass to the limit at fixed $M$ and then send $M$ to infinity.
-This gives equality of the unconditional reading laws.
-
-Inverting the real readings as in \cite[Section 39.5]{huang} thus
-recovers the joint laws of all unit principal averages in signal
-units. Dividing by their common second norm removes the gain. At
-level $j$ this gives the laws in $Q_x$ and $Q'_{x'}$ of the arrays
-of side $B^{-j}$ up to one positive factor. By exact subdivision the
-factors are identical for all $j$, since the coarser average is a
-nonzero linear combination of the finer ones with the same weights
-in both laws and positive variance. As $j\to\infty$ the factor tends
-to one by the common critical normalization at short distances.
-Riemann sums of these averages approximate every smooth compact
-smear in second mean by the ball exponent two and the uniform
-diagonal estimate of \cite[Section 37.1]{huang}. This proves the
-claim.
-\end{proof}
-
-\begin{lemma}\label{lem:fastorbit}
-For some $\lambda$ with $\sqrt\Lambda<\lambda<\Lambda$ and small
-enough $x_0$,
-\[
-           \|s_Q(x B^{-j})-s_*\|_\gamma\le C\lambda^{-j}
-           \qquad (0<x\le x_0,\ j\ge0).
-\]
-\end{lemma}
-\begin{proof}
-Use the real spectral splitting of Proposition~\ref{prop:fast},
-with the first coordinate on the simple line. Take an equivalent
-norm on the complement in which the operator norm is bounded by
-$\mu$, where $1<\mu<\lambda<\Lambda$. Choose $\mu$ strictly above the
-complementary spectral radius. In this proof and the backward
-equations $L$ denotes the restriction to the complement. The norm is obtained by
-taking the supremum over $n\ge0$ of the old norm of $L^n$ divided
-by $\mu^n$ there. We may choose $\lambda>\sqrt\Lambda$.
-
-For a fixed large $M$ use lattice radii $r_j=mB^j$, $M\le m<BM$ an
-integer. For a final scale $mB^n\le 2x_0 R(t)$ put
-$z_j=s_{t,r_j}-s_{0,r_j}$ and write its coordinates as $(a_j,c_j)$.
-By shrinking $x_0$ and increasing the minimum $M$ the mean-value
-estimate gives
-\[
-  |a_{j+1}-\Lambda a_j|+\|c_{j+1}-Lc_j\|
-                      \le\epsilon\|z_j\|
-\]
-with arbitrarily small fixed $\epsilon$. The fixed initial scales
-give $\|z_0\|\le C_M t$. The final difference is bounded by a
-constant independent of $M$. Solve the first recurrence backwards
-from $n$ and the second forwards from zero. With
-$D_n=\max_{0\le j\le n}\lambda^{n-j}\|z_j\|$ we obtain
-\[
- D_n\le C+C_M t\lambda^n+
-   C\epsilon\left(\frac1{\Lambda-\lambda}
-                      +\frac1{\lambda-\mu}\right)D_n.
-\]
-Take $\epsilon$ small enough to absorb the last term.
-At fixed $M$ the middle term tends to zero since
-$\log_B\lambda<3-E$. For any fixed $x\le x_0$ round $xR(t)$ down
-to such an $mB^n$ with relative error at most $1/M$. On a further
-subsequence the ratio to $R(t)$ has a limit $x_M$.
-At each fixed number of steps before $n$ take the limit.
-The critical trajectory tends to $s_*$. The resulting bound at
-$x_M$ has constant independent of $M$. Send $M$ to infinity and
-use continuity. This argument avoids any assumption about the rate
-at which the unperturbed critical chart approaches its limit.
-\end{proof}
-
-We recall the elementary parametrization of the rapid backward
-solutions of \eqref{eq:orbit-rel}. In the same coordinates at $s_*$
-write
-\[
-          T(z)=(\Lambda a,Lc)+F(z),\qquad
-          F(0)=DF(0)=0
-\]
-with the origin translated in both spaces. If $z_{-j}$ is a small
-backward solution with $\sup_{j\ge0}\lambda^j\|z_{-j}\|<\infty$,
-it is uniquely determined by its final first coordinate $a_0$.
-Indeed for $i\le0$ it satisfies
-\[
- a_i=\Lambda^i a_0-\sum_{k=i}^{-1}\Lambda^{i-1-k}F_1(z_k),
- \qquad
- c_i=\sum_{k<i}L^{i-1-k}F_2(z_k).
-\]
-The right hand side is a contraction on a small ball of the
-weighted sequence space by the same two geometric series as above.
-Any small solution of finite weighted norm lies in that ball when
-$|a_0|$ is small, by absorbing the Lipschitz part against the
-finite norm. The solution depends analytically on $a_0$ by uniform
-iteration and has weighted norm $O(|a_0|)$. Thus
-\[
- h=\lim_{j\to\infty}\Lambda^j a_{-j}
-      =a_0-\sum_{k<0}\Lambda^{-1-k}F_1(z_k)=a_0+O(a_0^2)
-\]
-is an analytic local coordinate, since $\lambda^2>\Lambda$.
-For the trajectories in Lemma~\ref{lem:fastorbit} write $h_Q(x)$
-for this coordinate. It is continuous, tends to zero as $x\downarrow0$,
-and $h_Q(x/B)=h_Q(x)/\Lambda$.
-
-\begin{proposition}\label{prop:uniqueorbit}
-All subsequential limits $Q$ agree up to dilation with the factor
-$x^\Delta$ above. Each has the critical field as its short-distance
-limit and is non-Gaussian.
-\end{proposition}
-\begin{proof}
-No such $Q$ equals $P_*$. Take a first-loss pair at distance $N(t)$
-in maximum norm and a subsequence along which the displacement
-divided by $R(t)$ converges. This limiting vector is finite and
-nonzero. Lemma~\ref{lem:rot} and the loss of at least
-$\delta b_{\lfloor R(t)\rfloor}^2 A_{N(t)}$ in its rescaled pair
-separate the two laws, since $R(t)\asymp N(t)$ and $b_r^2 A_r\asymp1$. Consequently $h_Q(x)$ never vanishes on
-$(0,x_0]$, since zero would give the constant backward solution,
-then $Q_x=P_*$ by Lemma~\ref{lem:reconstruct} and hence $Q=P_*$
-by critical scale covariance.
-
-All the coordinates at $x_0$ have the same sign. In fact, on the
-lattice take the first coordinate of $s_{t,\lfloor x_0R(t)\rfloor}-s_*$
-in the splitting above. Every limit is nonzero and has the sign of
-the corresponding $h_Q(x_0)$. This scalar is continuous between
-jumps of the integer part by Proposition~\ref{prop:chart}. The jumps
-are $o(1)$ by compactness and convergence of the charts at radii
-with ratio tending to one, applied to the same temperature on
-either side of the rounding choice. A sign change arbitrarily close
-to zero would thus give a zero limit. By continuity the common
-sign persists for all $0<x\le x_0$.
-
-The two continuous ranges for any $Q,Q'$ therefore intersect away
-from zero. Choose $x,x'$ giving the same nonzero coordinate.
-The backward solutions agree, so Lemma~\ref{lem:reconstruct}
-identifies $Q_x$ and $Q'_{x'}$. The short-distance assertion was
-proved above. Since the critical field has nonzero fourth cumulant,
-no $Q$ can be Gaussian.
-\end{proof}
+\eqref{eq:growth}, and $R(t)=t^{-1/(3-E)+o(1)}$. We do not presume an
+asymptotic amplitude for the unnormalized lattice energy. Put
+$Q=Q^{(1)}$. The fields $X_{t,R(t)}$ converge to $Q$ as $t\downarrow0$.
 
 \section{Bounding the susceptibility in the thermal units}\label{sec:bridge}
 
 \begin{theorem}\label{thm:order-one}
-For $N$ as in Proposition~\ref{prop:scale},
+Fix a sufficiently small tolerance $\delta>0$ and let $N=N(t)$ be as in
+Proposition~\ref{prop:scale}. There are $t_0>0$ and $0<c<C<\infty$,
+depending only on $\delta$, such that for all $0<t<t_0$
 \[
-          \chi\asymp U_N,\qquad \xi_{\exp}\asymp N,\qquad \xi_2\asymp N .
+   c\,U_N\le\chi\le C\,U_N,\qquad
+   c\,N\le\xi_{\exp}\le C\,N,\qquad
+   c\,N\le\xi_2\le C\,N .
 \]
 \end{theorem}
+
+The restriction to small $t$ is necessary. As $\beta\downarrow0$ both
+lengths tend to zero, while $N\ge1$.
 
 We use the current estimates of \cite[Sections 5--9]{thermal}.
 We give the changes needed for a constant-factor bound. In that
@@ -3655,8 +2657,8 @@ side of the first is at least $(0.9\cdot0.95-0.1)S>S/2$.
 The weight $N_2$ no longer uses either $j$ or $l$. For fixed
 retained points the label weights sum over discarded points to
 $\pi_1(i)\pi_2(k)$ on the inner side and to one on the outer
-side. In the latter sum the only free small mark is $z$, with
-$\sum_z\mathbf1_{Q_{r_0}}(z)/|Q_{r_0}|=1$. By critical domination
+side. The latter sum is $\sum_{z,z'}\eta(z,z')=1$ over the two
+discarded small marks $z,z'$. By critical domination
 $\Gamma_h\le C A_r/A_m$ on the inner side since the discarded
 endpoints are at distances comparable to $r$. On the outer side
 $\Gamma_h\le C$ since they have distance comparable to $m_h$
@@ -3800,35 +2802,59 @@ displacement halfway between the sites. Both reflected pairs are
 axial at that maximal displacement.
 
 \subsection{Fixing the length and field units}
-Let $Q$ be any limit at the scale $R(t)$ in Section~\ref{sec:orbit}.
-Write $K_Q$ for its two-point function with the first point at zero,
-and define
+Let $R=R(t)$ and $Q=Q^{(1)}$ be as in \eqref{eq:Rt}, and consider the
+measures
+\[
+     \nu_t=\frac{b_R^2}{R^3}\sum_{y\in\mathbb Z^3}G_\beta(y)\,\delta_{y/R}.
+\]
+Put $w(y)=(|y|_2^{-p_-}+|y|_2^{-p_+})e^{-c|y|_2}$. By
+\eqref{eq:pair-majorant}, Griffiths and \eqref{eq:tailpair}, the mass
+of each point $y/R$ is at most $C$ times the integral of $w$ over a cube of
+side $C/R$ containing it, with bounded overlap of these cubes. Hence the
+measures $\nu_t$ are tight, their moments of every order are uniformly
+integrable, and every weak limit has a density bounded by $Cw$, after
+decreasing the constant $c$ in $w$. For smooth compactly supported $f,g$
+\[
+  \mathbb E\,X_{t,R}(f)X_{t,R}(g)
+     =\int\Bigl(\int f(x)g(x+y)\,dx\Bigr)\nu_t(dy)+o(1).
+\]
+The left side converges by Proposition~\ref{prop:thermalfield}, and the
+inner integrals determine the weak limit. Thus $\nu_t$ converges weakly to
+$K_Q(y)\,dy$, where $K_Q$ is the two-point function of $Q$ with the first
+point at zero. Define
 \[
  c_Q=\int_{\mathbb R^3} K_Q(y)\,dy,\qquad
  l_Q^2=\frac1{6c_Q}\int_{\mathbb R^3}|y|_2^2 K_Q(y)\,dy .
 \]
-Both constants are finite and strictly positive by
-\eqref{eq:tailpair}, the uniform diagonal estimate and stability
-on a small fixed fraction of $R$. The same bounds give
+Both constants are finite, and they are strictly positive by stability on
+a small fixed fraction of $R$. Along the full approach $t\downarrow0$
 \[
             b_R^2\chi/R^3\longrightarrow c_Q,\qquad
-            \xi/R\longrightarrow l_Q
+            \xi/R\longrightarrow l_Q .
 \]
-along the subsequence, rounding $R$ if necessary.
-The limit of $\mathcal X_t$ is therefore
+
+Now use the scale $\xi$. By regular variation $tW(\xi)\to l_Q^{3-E}$ and
 \[
-                 \mathcal L\left(\frac{l_Q^{3/2}}{\sqrt{c_Q}}
-                                       \Phi_Q(l_Q\,\cdot)\right).
+   \frac{b_\xi^2\chi}{\xi^3}
+     =\Bigl(\frac{b_\xi}{b_R}\Bigr)^2\Bigl(\frac R\xi\Bigr)^3
+           \frac{b_R^2\chi}{R^3}\longrightarrow l_Q^{2\Delta-3}c_Q .
 \]
-Replacing $Q$ by $Q_x$ changes $c_Q$ by the factor $x^{2\Delta-3}$
-and $l_Q$ by $x^{-1}$, leaving this law unchanged. This proves
-full convergence by Proposition~\ref{prop:uniqueorbit}. Passing
-between the step function and point sampling of a Schwartz test costs
-$o(1)$ in every fixed moment by the Wick bound. The same calculation
-shows that the laws in critical units at $R=\xi$ also converge along
-the full sequence, to $Q_{l_Q}$, and that the variance conversion
-has a positive finite limit. This proves the asserted normalizations,
-symmetries, non-Gaussianity and short-distance claim.
+The field of Theorem~\ref{thm:main} is
+$\mathcal X_t=(b_\xi^2\chi/\xi^3)^{-1/2}X_{t,\xi}$.
+Proposition~\ref{prop:thermalfield} shows that $X_{t,\xi}$ converges along
+the full approach to the law $Q^{(l_Q^{3-E})}$. Therefore $\mathcal X_t$
+converges in law and in all joint Schwartz moments to
+\[
+   \mathcal X=\Bigl(\frac{l_Q^{3-2\Delta}}{c_Q}\Bigr)^{1/2}\Phi,
+       \qquad \mathcal L(\Phi)=Q^{(l_Q^{3-E})} .
+\]
+The symmetries, reflection positivity and non-Gaussianity are part of the
+same proposition. For $b>0$ the field $b^\Delta\mathcal X(b\,\cdot)$ is the
+same constant multiple of a field with law $Q^{((bl_Q)^{3-E})}$, which
+converges to $P_*$ as $b\downarrow0$. This is the short-distance claim. The
+argument with $\nu_t$ at the scale $\xi$ shows that the covariance of
+$\mathcal X$ has integral $\lim\chi/\chi=1$ and second spatial moment
+$\lim 6\xi^2/\xi^2=6$.
 
 \subsection{Transfer of the gap}\label{subsec:gap}
 Take $R=\xi$. Use reflection at $x_1=0$ on bounded Lipschitz
@@ -3965,8 +2991,8 @@ For an even list of $n$ points, fix $x_1=0$ and consider
  b^n\operatorname{cum}_{\beta,0}
      (\sigma_{\lfloor Rx_1\rfloor},\ldots,\sigma_{\lfloor Rx_n\rfloor}).
 \]
-This converges on separated lists by Lemma~\ref{lem:rot} and the
-calibration above. For integral convergence let $D$ be the Euclidean
+We first bound this by an integrable function independent of $t$.
+Let $D$ be the Euclidean
 diameter of the list. Split the points into two nonempty parts at
 mutual distance at least $D/n$, by taking the components at
 threshold $D/n$ with strict inequality for adjacency.
@@ -3991,11 +3017,34 @@ Use \eqref{eq:tailpair} on the crossing pair for large $D$ and
 critical domination otherwise. Integrability follows on bounded
 regions from disjointness of the matched pairs and $p_+<3$,
 with at most polynomial growth of these integrals on expanding
-balls. At each $\beta<\beta_c$ the lattice cumulant sum is the
-corresponding pressure derivative by \cite[Section 10.1]{thermal}.
-The factor from the $n-1$ integrated positions is
-$b^n R^{-3(n-1)}=\chi^{-n/2}R^{-3(n/2-1)}$. This proves the
-response formula. The fourth cumulant is nonpositive by switching.
+balls.
+
+Let $f\ge0$ be smooth and compactly supported with integral one, and let
+$0\le\eta_M\le1$ be smooth cutoffs equal to one on $|x|_2\le M$. By
+Theorem~\ref{thm:main} the joint cumulant of $\mathcal X_t(f)$ and $n-1$
+copies of $\mathcal X_t(\eta_M)$ converges to the same cumulant for
+$\mathcal X$. By translation invariance and the majorant, replacing all
+$\eta_M$ by one changes it by at most $\epsilon_M$, uniformly in $t$, where
+$\epsilon_M\to0$ as $M\to\infty$. At each $\beta<\beta_c$ the lattice
+cumulant sum is the corresponding pressure derivative by
+\cite[Section 10.1]{thermal}. After the replacement the cumulant is
+therefore
+\[
+  S^{-n}\Bigl(\sum_if(i/R)\Bigr)\partial_h^nP(\beta,0)
+    =(1+o(1))\,\frac{\partial_h^nP(\beta,0)}{\chi^{n/2}R^{3(n/2-1)}},
+\]
+since $R^3S^{-n}=\chi^{-n/2}R^{-3(n/2-1)}$. Hence these ratios converge, and
+their limit is the limit as $M\to\infty$ of the joint cumulants of
+$\mathcal X(f)$ and $n-1$ copies of $\mathcal X(\eta_M)$. The majorant
+passes to the limiting field. Indeed the normalized lattice cumulants define
+signed measures with step densities bounded by the integrable majorant on
+every bounded set. These measures are uniformly absolutely continuous, and
+their limit is determined by products of smooth tests. The connected
+$n$-point function of $\mathcal X$ is therefore
+a translation-invariant function with the same bound and without terms on
+the diagonals, and the last limit is its integral with one point fixed.
+This proves the response formula. No convergence of lattice correlations at
+fixed points is needed. The fourth cumulant is nonpositive by switching.
 It cannot vanish identically by the short-distance convergence
 in Theorem~\ref{thm:main} and the strictly negative critical limit on positive test functions
 \cite[Theorem 1.1]{huang}. There is no diagonal contribution,
@@ -4033,7 +3082,7 @@ since $R^3/S=b$.
 
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{9}
 \bibitem{ADS} M. Aizenman, H. Duminil-Copin and V. Sidoravicius,
